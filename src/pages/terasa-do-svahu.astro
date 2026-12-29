@@ -4,8 +4,8 @@ import Cast from '../components/Cast.astro';
 import Otazky from '../components/Otazky.astro';
 import TabulkaRozpeti from '../components/TabulkaRozpeti.astro';
 import VelkyObraz from '../components/VelkyObraz.astro';
-import foto from '../assets/terasa-ve-svahu-u-domu.jpg';
-import fotoStavby from '../assets/konstrukce-terasy-do-svahu.jpg';
+import foto from '../assets/nase-terasy/terasa-ve-svahu-na-sloupcich.jpg';
+import fotoStavby from '../assets/nase-terasy/terasa-u-domu-s-tmavym-obkladem.jpg';
 import { cenaOd, kc } from '../lib/cena.js';
 
 const otazky = [
@@ -23,13 +23,14 @@ const otazky = [
   uvod="Dům nebo chata v kopci a není kam dát stůl? Postavíme rovnou terasu na nohách. Svah pod ní zůstane, jak je."
   sluzba="svah"
   foto={foto}
-  alt="Dřevěná terasa na nohách ve svahu u domu"
+  alt="Dřevěná terasa na sloupcích ve svahu u domu s tmavým obkladem"
+  skutecna
 >
   <Cast nadpis="Proč na nohách">
     <p>Zahradu ve svahu můžete srovnat navážkou a opěrnou zdí, třeba ze ztraceného bednění. Znamená to bagr, beton a hodně odvezené nebo dovezené hlíny.</p>
     <p>Dřevěná konstrukce svah jen překročí. Nohy mají různou délku a nahoře je rovina. Voda dál teče po terénu a kořeny stromů zůstanou na místě.</p>
   </Cast>
-  <VelkyObraz foto={fotoStavby} alt="Nosná konstrukce terasy ve svahu při stavbě" />
+  <VelkyObraz foto={fotoStavby} skutecna alt="Prkna stejné terasy zblízka, vlevo dům s tmavým obkladem" />
   <Cast nadpis="Z čeho je konstrukce" seda>
     <dl>
       <div><dt>Zemní vruty</dt><dd>Ocelové šrouby zavrtané do země. Nečeká se na vyzrání betonu a dají se zase vyšroubovat. Do skály nebo navážky se nehodí, tam navrhneme betonové patky.</dd></div>

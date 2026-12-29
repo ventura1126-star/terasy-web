@@ -1,7 +1,7 @@
 ---
 import Obraz from './Obraz.astro';
-import rovina from '../assets/nase-terasy/terasa-u-domu-s-tmavym-obkladem.jpg';
-import svah from '../assets/konstrukce-terasy-do-svahu.jpg';
+import rovina from '../assets/terasa-na-rovine.jpg';
+import svah from '../assets/nase-terasy/terasa-ve-svahu-na-sloupcich.jpg';
 import balkon from '../assets/nase-terasy/balkon-se-sklenenym-zabradlim.jpg';
 import vymena from '../assets/vymena-terasovych-prken.jpg';
 import { cenaOd, kc } from '../lib/cena.js';
@@ -17,8 +17,7 @@ const sluzby = [
     cena: od('rovina'),
     akce: 'Spočítat',
     foto: rovina,
-    alt: 'Dřevěná terasa u domu s tmavým obkladem',
-    skutecna: true,
+    alt: 'Dřevěná terasa na rovině u domu s tmavým obkladem',
   },
   {
     klic: 'svah',
@@ -28,7 +27,8 @@ const sluzby = [
     cena: od('svah'),
     akce: 'Spočítat',
     foto: svah,
-    alt: 'Konstrukce dřevěné terasy ve svahu, prkna jsou zatím jen u domu',
+    alt: 'Dřevěná terasa na sloupcích ve svahu u domu s tmavým obkladem',
+    skutecna: true,
   },
   {
     klic: 'balkon',
