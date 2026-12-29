@@ -1,0 +1,35 @@
+---
+import modrin from '../assets/terasova-prkna-modrin.jpg';
+import wpc from '../assets/terasova-prkna-wpc.jpg';
+import garapa from '../assets/terasova-prkna-garapa.jpg';
+import Obraz from './Obraz.astro';
+
+const dreva = [
+  { nazev: 'Modřín', foto: modrin, text: 'Pravé dřevo, které vyjde nejlevněji. Má suky a bez oleje zešedne. Dobrá volba pro většinu domů a chat.' },
+  { nazev: 'WPC', foto: wpc, text: 'Směs dřeva a plastu. Nenatírá se a netvoří třísky, na prudkém slunci se ale víc zahřeje.' },
+  { nazev: 'Exotické dřevo', foto: garapa, text: 'Garapa, massaranduba a bangkirai jsou tvrdší než modřín. Hodí se k bazénu a na velký provoz.' },
+];
+---
+<section class="cast">
+  <div class="obsah">
+    <div class="nadpis-s-textem">
+      <h2>Jaké dřevo na terasu</h2>
+      <p>Vzorky vám přivezeme na zaměření, ať si je prohlédnete doma a na denním světle.<br /><a class="odkaz" href="/drevo-na-terasu">Porovnat všech pět materiálů</a></p>
+    </div>
+    <ul>
+      {dreva.map((d) => (
+        <li>
+          <Obraz foto={d.foto} alt={`Terasová prkna, ${d.nazev}`} pomer="16 / 9" sizes="(min-width: 1312px) 373px, (min-width: 700px) 30vw, calc(100vw - 40px)" />
+          <h3>{d.nazev}</h3>
+          <p>{d.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  ul { display: grid; gap: 36px 32px; margin-top: 40px; }
+  @media (min-width: 700px) { ul { grid-template-columns: repeat(3, 1fr); } }
+  h3 { margin: 18px 0 6px; font-size: 28px; line-height: 1.15; font-weight: 800; font-stretch: 80%; }
+</style>

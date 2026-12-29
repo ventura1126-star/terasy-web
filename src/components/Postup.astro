@@ -1,0 +1,25 @@
+---
+const kroky = [
+  ['Pošlete dvě fotky', 'Do dvou pracovních dnů napíšeme, kolik to zhruba bude stát.'],
+  ['Přijedeme změřit', 'Přivezeme vzorky dřeva. Potom dostanete přesnou cenu a termín.'],
+  ['Postavíme a uklidíme', 'Platíte 50 % při podpisu, 40 % po konstrukci, 10 % po předání.'],
+];
+---
+<section class="cast">
+  <div class="obsah">
+    <h2>Jak to proběhne</h2>
+    <ol>
+      {kroky.map(([nazev, text], i) => (
+        <li><span>{i + 1}</span><strong>{nazev}</strong>{text}</li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  ol { display: grid; gap: 36px 32px; margin: 40px 0 0; padding: 0; list-style: none; }
+  @media (min-width: 700px) { ol { grid-template-columns: repeat(3, 1fr); } }
+  li { padding-top: 16px; border-top: 3px solid var(--grafit); }
+  span { display: block; color: var(--cervena); font-size: 88px; line-height: 1; font-weight: 800; font-stretch: 75%; }
+  strong { display: block; margin: 8px 0 6px; font-size: 26px; line-height: 1.2; }
+</style>

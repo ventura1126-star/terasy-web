@@ -1,0 +1,25 @@
+---
+import { Picture } from 'astro:assets';
+// Vizualizace s popiskem. Skutečné fotky patří do části Naše terasy.
+const { foto, alt, pomer = '4 / 3', sizes, prednostne = false } = Astro.props;
+---
+<div class="obraz">
+  <Picture
+    src={foto}
+    alt={alt}
+    formats={['avif', 'webp']}
+    fallbackFormat="jpg"
+    widths={[400, 640, 800, 1200, 1600, 2300].filter((w) => w <= foto.width)}
+    sizes={sizes}
+    quality={62}
+    loading={prednostne ? 'eager' : 'lazy'}
+    fetchpriority={prednostne ? 'high' : 'auto'}
+  />
+  <span>Vizualizace</span>
+</div>
+
+<style define:vars={{ pomer }}>
+  .obraz { position: relative; }
+  .obraz :global(img) { height: auto; aspect-ratio: var(--pomer); object-fit: cover; }
+  span { position: absolute; right: 0; bottom: 0; padding: 6px 12px; background: var(--grafit); color: #dfe3e1; font-size: 14px; line-height: 20px; }
+</style>

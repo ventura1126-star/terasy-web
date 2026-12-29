@@ -1,0 +1,70 @@
+---
+import Podstranka from '../layouts/Podstranka.astro';
+import Cast from '../components/Cast.astro';
+import Otazky from '../components/Otazky.astro';
+import foto from '../assets/terasova-prkna-modrin.jpg';
+import { kc, zaMetr } from '../lib/cena.js';
+
+const otazky = [
+  ['Hladká, nebo drážkovaná prkna?', 'Hladká se líp čistí a nedrží vodu. Drážky protiskluz výrazně nezlepší, jde hlavně o vzhled.'],
+  ['Je modřín na dešti kluzký?', 'Každé mokré dřevo klouže, když na něm rostou řasy. Pomáhá slunce, vzduch a jarní mytí.'],
+  ['Dostanu vzorky?', 'Ano, přivezeme je na zaměření.'],
+];
+---
+<Podstranka
+  titulek="Jaké dřevo na terasu: modřín, WPC, garapa a další"
+  popis="Porovnání pěti materiálů na terasu: cena, údržba, vzhled a kam se hodí. Modřín, WPC, garapa, massaranduba a bangkirai bez odborných slov."
+  nadpis="Jaké dřevo na terasu"
+  uvod="Stavíme z pěti materiálů. Tady je najdete vedle sebe i s tím, co vám na nich může vadit."
+  sluzba="rovina"
+  foto={foto}
+  alt="Modřínová terasová prkna zblízka"
+>
+  <Cast nadpis="Vyberte si podle toho, co chcete">
+    <dl>
+      <div><dt>Hezké dřevo za rozumnou cenu</dt><dd>Modřín.</dd></div>
+      <div><dt>Nechci nic natírat</dt><dd>WPC.</dd></div>
+      <div><dt>Světlá terasa k bazénu</dt><dd>Garapa.</dd></div>
+      <div><dt>Hodně lidí, psi, těžký nábytek</dt><dd>Massaranduba.</dd></div>
+      <div><dt>Teplá hnědá k cihle nebo kameni</dt><dd>Bangkirai.</dd></div>
+    </dl>
+    <p>Nevíte? Vezměte modřín. Za pravé dřevo dáte nejméně peněz a časem ho můžete přeolejovat nebo vyměnit po jednotlivých prknech.</p>
+  </Cast>
+  <Cast nadpis="Porovnání" seda>
+    <div class="tabulka">
+      <table>
+        <caption>Ceny na rovině s montáží, dopravou a DPH</caption>
+        <thead><tr><th scope="col">Materiál</th><th scope="col">Údržba</th><th scope="col">Co čekat</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Modřín <small>od {kc(zaMetr('rovina', 'modrin'))}/m²</small></th><td>Olej podle potřeby</td><td>Suky, pryskyřice, drobné praskliny</td></tr>
+          <tr><th scope="row">WPC <small>od {kc(zaMetr('rovina', 'wpc'))}/m²</small></th><td>Jen mytí</td><td>Na slunci se zahřívá, nevypadá úplně jako dřevo</td></tr>
+          <tr><th scope="row">Garapa <small>od {kc(zaMetr('rovina', 'garapa'))}/m²</small></th><td>Olej, nebo nechat zešednout</td><td>Málo suků, barva se první měsíce mění</td></tr>
+          <tr><th scope="row">Massaranduba <small>od {kc(zaMetr('rovina', 'massaranduba'))}/m²</small></th><td>Olej, nebo nechat zešednout</td><td>Velmi tvrdá a těžká, umí se kroutit</td></tr>
+          <tr><th scope="row">Bangkirai <small>od {kc(zaMetr('rovina', 'bangkirai'))}/m²</small></th><td>Olej, nebo nechat zešednout</td><td>Drobné dírky, první deště z ní vymývají barvu</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </Cast>
+  <Cast nadpis="Modřínová terasa">
+    <p>Modřín má výraznou kresbu, suky a medovou barvu. Sibiřský roste pomalu, bývá hustší a venku vydrží víc než běžný smrk nebo borovice.</p>
+    <p>Na slunci zešedne během jedné až dvou sezon. Není to vada. Praskliny po délce prkna k němu patří také a pevnost terasy neohrozí.</p>
+  </Cast>
+  <Cast nadpis="WPC terasa" seda>
+    <p>WPC je směs dřevěné moučky a plastu. Prkna jsou stejná, bez suků a třísek. Skvrny umyjete vodou s mýdlem.</p>
+    <p>V létě se roztahuje víc než dřevo, proto potřebuje přesné mezery a hustší rošt. Tmavé odstíny na jižní straně pálí do bosých nohou.</p>
+  </Cast>
+  <Cast nadpis="Garapa, massaranduba, bangkirai">
+    <p>Tropická dřeva jsou tvrdá a těžká. Hůř se promáčknou a lépe snášejí vodu. Každý šroub se musí předvrtat, montáž proto trvá déle.</p>
+    <p>Barvivo z nového dřeva může při dešti stéct na fasádu nebo dlažbu. Počítáme s tím při návrhu okrajů. U dodavatele se ptáme na doklad o původu dřeva.</p>
+  </Cast>
+  <Cast nadpis="Jak se o terasu starat" seda>
+    <ol class="kroky">
+      <li><strong>Na jaře umyjte</strong><span>Voda, měkký kartáč, žádná silná vapka zblízka. Rozvlákní dřevo.</span></li>
+      <li><strong>Vyčistěte mezery</strong><span>Listí v nich drží vodu.</span></li>
+      <li><strong>Naolejujte, když chcete barvu</strong><span>Suché čisté dřevo, tenká vrstva, přebytek setřít. Hadry od oleje rozprostřete venku a nechte uschnout, zmačkané se mohou samy vznítit.</span></li>
+    </ol>
+  </Cast>
+  <Cast nadpis="Na co se lidé ptají">
+    <Otazky otazky={otazky} />
+  </Cast>
+</Podstranka>

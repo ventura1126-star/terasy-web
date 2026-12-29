@@ -1,0 +1,63 @@
+---
+import Podstranka from '../layouts/Podstranka.astro';
+import Cast from '../components/Cast.astro';
+import Otazky from '../components/Otazky.astro';
+import TabulkaRozpeti from '../components/TabulkaRozpeti.astro';
+import foto from '../assets/vymena-terasovych-prken.jpg';
+import { cenaOd, kc } from '../lib/cena.js';
+
+const otazky = [
+  ['Můžete vyměnit jen několik prken?', 'Ano. Nová budou chvíli světlejší, než zešednou. U malé opravy ale počítejte s nejmenší cenou zakázky.'],
+  ['Vyplatí se terasu brousit?', 'U tlustých zdravých prken ano. Drážkovaný povrch se brousí špatně a WPC se obvykle nebrousí.'],
+  ['Opravíte i terasu, kterou stavěl někdo jiný?', 'Ano. Nejdřív se ale podíváme na konstrukci, ať vám neslíbíme něco, co nevydrží.'],
+];
+---
+<Podstranka
+  titulek="Výměna terasových prken a oprava dřevěné terasy"
+  popis={`Stará terasa se kroutí nebo hnije? Zkontrolujeme konstrukci a položíme nová prkna, modřín, exotiku nebo WPC. Od ${kc(cenaOd('vymena'))}/m² s DPH.`}
+  nadpis="Výměna terasových prken"
+  uvod="Stará terasa nemusí celá pryč. Když drží konstrukce, vyměníme jen prkna."
+  sluzba="vymena"
+  foto={foto}
+  alt="Stará šedá prkna terasy se mění za nová"
+>
+  <Cast nadpis="Šedá ještě neznamená špatná">
+    <p>Šedá barva je jen povrch, který vybělilo slunce a déšť. Takové prkno stačí vyčistit a naolejovat. O výměnu si říkají jiné věci:</p>
+    <dl>
+      <div><dt>Prkno pod nohou měkne</dt><dd>Zapíchněte do něj šroubovák. Když zajede snadno, dřevo hnije.</dd></div>
+      <div><dt>Konce se kroutí a šrouby nedrží</dt><dd>Zakopává se o ně a voda se drží v prohlubních.</dd></div>
+      <div><dt>Terasa se houpe</dt><dd>Problém bývá pod prkny, v hranolech nebo v podkladu.</dd></div>
+    </dl>
+  </Cast>
+  <Cast nadpis="Kdy stačí prkna a kdy ne" seda>
+    <div class="tabulka">
+      <table>
+        <caption>Rozhodneme po odkrytí několika prken</caption>
+        <thead><tr><th scope="col">Co najdeme</th><th scope="col">Co uděláme</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Hranoly jsou zdravé a pevné</th><td>Položíme nová prkna na původní konstrukci</td></tr>
+          <tr><th scope="row">Hnije pár hranolů</th><td>Vyměníme je a zbytek necháme</td></tr>
+          <tr><th scope="row">Hranoly leží v zemi nebo ve vodě</th><td>Konstrukci uděláme znovu, jinak by nová prkna dopadla stejně</td></tr>
+          <tr><th scope="row">Chcete místo dřeva WPC</th><td>Zkontrolujeme rozteč hranolů, WPC potřebuje hustší podepření</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </Cast>
+  <Cast nadpis="Jak výměna probíhá">
+    <ol class="kroky">
+      <li><strong>Pošlete dvě fotky</strong><span>Celou terasu a detail nejhoršího místa. Pomůže i fotka zboku, kde je vidět konstrukce.</span></li>
+      <li><strong>Podíváme se pod prkna</strong><span>Pár jich na místě odšroubujeme. Potom víme, co je pod nimi, a dáme vám cenu po položkách.</span></li>
+      <li><strong>Staré pryč, nové na místo</strong><span>Odstraníme prkna, opravíme konstrukci, na hranoly dáme ochrannou pásku a položíme nová prkna. Odvoz starého dřeva domluvíme v nabídce.</span></li>
+    </ol>
+  </Cast>
+  <Cast nadpis="Kolik výměna stojí" seda>
+    <TabulkaRozpeti popisek="Orientační cena se sundáním starých prken, materiálem, montáží, dopravou a DPH" sluzba="vymena" plochy={[15, 20, 30]} />
+    <p>Cena počítá se zdravou konstrukcí. Výměnu hranolů napíšeme zvlášť a předem.</p>
+  </Cast>
+  <Cast nadpis="Čím stará prkna nahradit">
+    <p>Když jste byli s dřevem spokojení a jen dosloužilo, dejte znovu modřín. Když vás nebavilo natírat, zvolte WPC. Pokud terasa celý den moká nebo se po ní hodně chodí, připlaťte si za exotiku. <a href="/drevo-na-terasu">Porovnání materiálů</a></p>
+  </Cast>
+  <Cast nadpis="Na co se lidé ptají" seda>
+    <Otazky otazky={otazky} />
+  </Cast>
+</Podstranka>

@@ -1,0 +1,29 @@
+---
+import '@fontsource-variable/archivo/standard.css';
+import Paticka from '../components/Paticka.astro';
+import '../styles/zaklad.css';
+import { zkusebni } from '../data/nastaveni.js';
+import pismo from '@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2?url';
+import pismoExt from '@fontsource-variable/archivo/files/archivo-latin-ext-standard-normal.woff2?url';
+
+const { titulek, popis } = Astro.props;
+const adresa = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/^\/index$/, '/'), Astro.site);
+---
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {zkusebni && <meta name="robots" content="noindex" />}
+    <title>{titulek}</title>
+    <meta name="description" content={popis} />
+    <link rel="canonical" href={adresa} />
+    <meta name="theme-color" content="#15191a" />
+    <link rel="preload" href={pismo} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={pismoExt} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <slot />
+    <Paticka />
+  </body>
+</html>

@@ -1,0 +1,32 @@
+---
+import { vychozi } from '../data/volby.js';
+import { vysledek } from '../lib/cena.js';
+---
+<section id="poptavka" class="cast tmava">
+  <div class="obsah">
+    <h2>Pošlete nám dvě fotky</h2>
+    <p class="perex">Do dvou pracovních dnů vám napíšeme cenu. Nebo rovnou zavolejte: <a href="tel:+420777557622">777 557 622</a></p>
+    <p class="souhrn" data-souhrn>{vysledek(vychozi).souhrn}</p>
+    {/* Odesílání se zapojí v zastávce 4, do té doby tlačítko nic neposílá. */}
+    <form>
+      <div><label for="jmeno">Jméno</label><input id="jmeno" name="jmeno" autocomplete="name" /></div>
+      <div><label for="telefon">Telefon</label><input id="telefon" name="telefon" type="tel" autocomplete="tel" /></div>
+      <div><label for="obec">Obec</label><input id="obec" name="obec" autocomplete="address-level2" /></div>
+      <div class="cela"><label for="fotky">Fotky místa</label><input id="fotky" name="fotky" type="file" multiple accept="image/*" /></div>
+      <button type="button" class="tlacitko">Odeslat</button>
+    </form>
+  </div>
+</section>
+
+<style>
+  .perex { max-width: 620px; margin-top: 18px; }
+  .perex a { color: inherit; font-weight: 700; white-space: nowrap; }
+  .souhrn { margin: 26px 0 22px; color: #ffb09f; font-weight: 700; }
+  form { display: grid; gap: 20px; }
+  @media (min-width: 800px) { form { grid-template-columns: repeat(3, 1fr); } .cela { grid-column: 1 / -1; } }
+  form > div { min-width: 0; }
+  label { display: block; padding-bottom: 6px; font-weight: 700; }
+  input { width: 100%; min-height: 58px; padding: 0 16px; border: 0; border-radius: 0; background: var(--bila); color: var(--grafit); font: inherit; }
+  input[type='file'] { padding: 16px; border: 1px solid #7d8886; background: transparent; color: inherit; }
+  .tlacitko { justify-self: start; border: 0; border-radius: 0; font-family: inherit; cursor: pointer; }
+</style>

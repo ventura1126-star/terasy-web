@@ -1,0 +1,14 @@
+---
+const { nadpis, seda = false } = Astro.props;
+---
+<section class:list={{ seda }}>
+  <div class="obsah dvojice">
+    <h2>{nadpis}</h2>
+    <div class="text"><slot /></div>
+  </div>
+</section>
+
+<style>
+  .obsah { padding-block: clamp(44px, 5vw, 76px); }
+  h2 { font-size: clamp(34px, 3.7vw, 52px); line-height: 1.02; font-stretch: 78%; letter-spacing: 0; }
+</style>

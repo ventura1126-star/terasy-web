@@ -1,0 +1,63 @@
+---
+import { podstranky } from '../data/stranky.js';
+
+const { domu = false } = Astro.props;
+const tady = Astro.url.pathname.replace(/\.html$/, '');
+const odkazy = [['/', 'Úvodní stránka'], ...podstranky];
+const jeTady = (adresa) => (adresa === '/' ? domu : adresa === tady);
+---
+<header>
+  {domu ? <strong class="nazev">Terasy od tesařů</strong> : <a class="nazev" href="/">Terasy od tesařů</a>}
+  <a class="telefon" href="tel:+420777557622">777 557 622</a>
+  <details class="menu">
+    <summary><span class="cary" aria-hidden="true"></span><span class="napis">Menu</span></summary>
+    <nav aria-label="Hlavní menu">
+      <ul>
+        {odkazy.map(([adresa, nazev]) => <li><a href={adresa} aria-current={jeTady(adresa) ? 'page' : undefined}>{nazev}</a></li>)}
+      </ul>
+    </nav>
+  </details>
+</header>
+
+<script>
+  // Menu se otevírá i bez skriptu. Tady se jen zavírá klepnutím vedle, na odkaz a klávesou Escape.
+  const otevrena = () => document.querySelectorAll<HTMLDetailsElement>('.menu[open]');
+  document.addEventListener('click', (e) => {
+    const cil = e.target as Element;
+    otevrena().forEach((m) => { if (!m.contains(cil) || cil.closest('.menu a')) m.open = false; });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    otevrena().forEach((m) => {
+      m.open = false;
+      m.querySelector('summary')!.focus();
+    });
+  });
+</script>
+
+<style>
+  header { position: relative; z-index: 5; display: flex; align-items: center; gap: 12px; }
+  header > a { display: inline-flex; align-items: center; min-height: 48px; color: inherit; text-decoration: none; }
+  .nazev { margin-right: auto; font-size: 20px; line-height: 1.1; font-weight: 800; font-stretch: 80%; }
+  .telefon { font-size: 18px; font-weight: 700; white-space: nowrap; }
+
+  summary { display: flex; align-items: center; justify-content: center; gap: 12px; min-width: 52px; min-height: 56px; background: var(--bila); color: var(--grafit); font-size: 20px; font-weight: 700; list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  .cary { width: 24px; height: 18px; background: linear-gradient(currentColor 0 0) 0 0 / 100% 3px no-repeat, linear-gradient(currentColor 0 0) 0 50% / 100% 3px no-repeat, linear-gradient(currentColor 0 0) 0 100% / 100% 3px no-repeat; }
+  [open] .cary { height: 24px; background: linear-gradient(currentColor 0 0) center / 100% 3px no-repeat, linear-gradient(currentColor 0 0) center / 3px 100% no-repeat; transform: rotate(45deg); }
+
+  nav { position: absolute; top: calc(100% + 8px); right: 0; width: min(100%, 400px); background: var(--bila); color: var(--grafit); }
+  li + li { border-top: 1px solid #aab2ae; }
+  li a { display: flex; align-items: center; min-height: 58px; padding: 8px 20px; color: inherit; font-size: 20px; line-height: 1.25; font-weight: 700; text-decoration: none; }
+  li a:hover { background: #eceeed; }
+  li a[aria-current] { box-shadow: inset 5px 0 var(--cervena); }
+  nav a:focus-visible { outline-color: var(--cervena); outline-offset: -3px; }
+
+  @media (max-width: 599px) { .napis { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+  @media (min-width: 600px) {
+    header { gap: 28px; }
+    .nazev { font-size: 24px; }
+    .telefon { font-size: 20px; }
+    summary { padding: 0 22px; }
+  }
+</style>

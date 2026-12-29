@@ -1,0 +1,7 @@
+---
+import Obraz from './Obraz.astro';
+const { foto, alt } = Astro.props;
+---
+<div class="obsah">
+  <Obraz foto={foto} alt={alt} pomer="16 / 9" sizes="(min-width: 1312px) 1184px, calc(100vw - 40px)" />
+</div>

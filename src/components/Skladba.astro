@@ -1,0 +1,176 @@
+---
+import { Picture } from 'astro:assets';
+import vse from '../assets/skladba-terasy-vse.jpg';
+import prkna from '../assets/skladba-terasy-1-prkna.jpg';
+import hranoly from '../assets/skladba-terasy-2-hranoly.jpg';
+import dlazdice from '../assets/skladba-terasy-3-dlazdice-terce.jpg';
+import sterk from '../assets/skladba-terasy-4-sterk.jpg';
+import textilie from '../assets/skladba-terasy-5-textilie.jpg';
+import zemina from '../assets/skladba-terasy-6-zemina.jpg';
+
+import svahVse from '../assets/skladba-svah-vse.jpg';
+import svahPrkna from '../assets/skladba-svah-1-prkna.jpg';
+import svahHranolky from '../assets/skladba-svah-2-hranolky.jpg';
+import svahKvh from '../assets/skladba-svah-3-kvh.jpg';
+import svahVaznice from '../assets/skladba-svah-4-vaznice.jpg';
+import svahBotky from '../assets/skladba-svah-5-botky.jpg';
+import svahPatky from '../assets/skladba-svah-6-patky.jpg';
+import svahTeren from '../assets/skladba-svah-7-svah.jpg';
+
+// x a y jsou místa čísel v obraze v procentech
+const skladby = [
+  {
+    klic: 'rovina',
+    tlacitko: 'Na rovině',
+    vse,
+    alt: 'Skladba terasy rozložená po vrstvách: prkna, modřínové hranolky, podpory, štěrk, textilie a zemina',
+    poznamka: 'Tohle je skladba terasy na rovině. Na balkoně stojí rošt přímo na podložkách nad izolací.',
+    vrstvy: [
+      { nazev: 'Prkna', veta: 'Mezi nimi jsou mezery, aby voda odtekla.', foto: prkna, x: 91.6, y: 13 },
+      { nazev: 'Modřínové hranolky s páskou', veta: 'Drží prkna. Modřín dobře odolává hnilobě, páska ho shora chrání před vodou.', foto: hranoly, x: 87.3, y: 27.7 },
+      { nazev: 'Dlaždice a nastavitelné terče', veta: 'Srovnají výšku, dřevo neleží v mokru.', foto: dlazdice, x: 88, y: 38 },
+      { nazev: 'Hutněný štěrk', veta: 'Terasa si časem nesedne.', foto: sterk, x: 89.2, y: 49.5 },
+      { nazev: 'Textilie', veta: 'Štěrk se nemíchá s hlínou a neprorůstá tráva.', foto: textilie, x: 89.8, y: 60.3 },
+      { nazev: 'Původní zemina', veta: 'Sejmeme drn a srovnáme terén.', foto: zemina, x: 87.3, y: 75 },
+    ],
+  },
+  {
+    klic: 'svah',
+    tlacitko: 'Ve svahu a vyvýšená',
+    vse: svahVse,
+    alt: 'Skladba vyvýšené terasy ve svahu: prkna, modřínové hranolky, KVH hranoly, vaznice a sloupky, ocelové botky, betonové patky a svah',
+    poznamka: 'Tohle je skladba terasy ve svahu a vyvýšené terasy. Rozměry hranolů, počet sloupků a hloubku patek určíme podle výšky terasy a zeminy.',
+    vrstvy: [
+      { nazev: 'Prkna', veta: 'Mezi nimi jsou mezery, aby voda odtekla.', foto: svahPrkna, x: 91, y: 6 },
+      { nazev: 'Modřínové hranolky s páskou', veta: 'Na každém KVH hranolu leží jeden a drží prkna. Modřín dobře odolává hnilobě.', foto: svahHranolky, x: 91, y: 16.5 },
+      { nazev: 'KVH hranoly', veta: 'Leží napříč přes vaznice, podobně jako krokve na střeše.', foto: svahKvh, x: 91, y: 26 },
+      { nazev: 'Vaznice a sloupky z KVH', veta: 'Nesou celou terasu. Šikmé vzpěry brání tomu, aby se houpala.', foto: svahVaznice, x: 87.5, y: 36 },
+      { nazev: 'Ocelové botky', veta: 'Kotví sloupky k betonu a drží dřevo nad vodou.', foto: svahBotky, x: 86, y: 53.5 },
+      { nazev: 'Betonové patky', veta: 'Sahají tak hluboko, aby s terasou nehnul mráz.', foto: svahPatky, x: 86, y: 63 },
+      { nazev: 'Původní svah', veta: 'Zůstane, jak je. Vykopeme jen díry pro patky.', foto: svahTeren, x: 90, y: 75 },
+    ],
+  },
+];
+const obraz = {
+  formats: ['avif', 'webp'],
+  fallbackFormat: 'jpg',
+  widths: [400, 800, 1162],
+  sizes: '(min-width: 1312px) 690px, (min-width: 900px) 54vw, 100vw',
+  quality: 60,
+  loading: 'lazy',
+};
+---
+<section id="skladba" class="cast tmava">
+  <div class="obsah">
+    <div class="nadpis-s-textem">
+      <h2>Stavíme je jako domy</h2>
+      <p class="perex">Jsme tesaři a běžně stavíme celé dřevostavby a chaty. Pevná konstrukce je pro nás základ i u terasy. Klepněte na vrstvu a uvidíte, co v ní bude.</p>
+    </div>
+    <div class="prepinac" role="group" aria-label="Která terasa">
+      {skladby.map((s, i) => <button type="button" data-ukaz={s.klic} aria-pressed={i === 0 ? 'true' : 'false'}>{s.tlacitko}</button>)}
+    </div>
+    {skladby.map((s, n) => (
+      <div data-skladba={s.klic} hidden={n > 0}>
+        <div class="rozlozeni">
+          <div>
+            <div class="model">
+              <Picture {...obraz} src={s.vse} alt={s.alt} />
+              {s.vrstvy.map((v, i) => <Picture {...obraz} src={v.foto} alt="" pictureAttributes={{ 'data-stav': i + 1 }} />)}
+              {s.vrstvy.map((v, i) => (
+                <button type="button" class="znacka" data-vrstva={i + 1} aria-pressed="false" aria-label={`Vrstva ${i + 1}: ${v.nazev}`} style={`left:${v.x}%;top:${v.y}%`}>{i + 1}</button>
+              ))}
+            </div>
+            <p class="popisek">Vizualizace</p>
+          </div>
+          <ol>
+            {s.vrstvy.map((v, i) => (
+              <li>
+                <button type="button" data-vrstva={i + 1} aria-pressed="false">
+                  <span class="cislo">{i + 1}</span>
+                  <span><strong>{v.nazev}</strong> <span class="veta">{v.veta}</span></span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <p class="poznamka">{s.poznamka}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<noscript><style is:inline>#skladba [data-skladba] { display: block !important; } .prepinac { display: none !important; }</style></noscript>
+
+<script>
+  const sekce = document.querySelector<HTMLElement>('#skladba')!;
+  const skladby = sekce.querySelectorAll<HTMLElement>('[data-skladba]');
+  const prepinace = sekce.querySelectorAll<HTMLElement>('[data-ukaz]');
+
+  function vyber(skladba: HTMLElement, cislo: string) {
+    skladba.querySelectorAll<HTMLElement>('[data-vrstva]').forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.vrstva === cislo)));
+    skladba.querySelectorAll<HTMLElement>('[data-stav]').forEach((o) => o.classList.toggle('videt', o.dataset.stav === cislo));
+  }
+
+  // Obrázky připravíme předem, ať první přepnutí neblikne.
+  function priprav(obrazky: Iterable<HTMLImageElement>) {
+    for (const img of obrazky) {
+      img.loading = 'eager';
+      img.decode().catch(() => {});
+    }
+  }
+
+  sekce.addEventListener('click', (e) => {
+    const tlacitko = (e.target as Element).closest<HTMLElement>('button');
+    if (!tlacitko) return;
+    if (tlacitko.dataset.ukaz) {
+      prepinace.forEach((p) => p.setAttribute('aria-pressed', String(p === tlacitko)));
+      skladby.forEach((s) => {
+        s.hidden = s.dataset.skladba !== tlacitko.dataset.ukaz;
+        vyber(s, '');
+        if (!s.hidden) priprav(s.querySelectorAll('img'));
+      });
+      return;
+    }
+    const zapnuta = tlacitko.getAttribute('aria-pressed') === 'true';
+    vyber(tlacitko.closest<HTMLElement>('[data-skladba]')!, zapnuta ? '' : tlacitko.dataset.vrstva!);
+  });
+
+  new IntersectionObserver((zaznamy, hlidac) => {
+    if (!zaznamy.some((z) => z.isIntersecting)) return;
+    hlidac.disconnect();
+    priprav(skladby[0].querySelectorAll('img'));
+    priprav([skladby[1].querySelector('img')!]);
+  }, { rootMargin: '600px' }).observe(sekce);
+</script>
+
+<style>
+  #skladba { overflow-x: clip; }
+  .nadpis-s-textem p { color: #dfe3e1; }
+  .rozlozeni { display: grid; align-items: center; gap: 24px 48px; margin-top: clamp(20px, 3vw, 36px); }
+  .rozlozeni > * { min-width: 0; }
+  @media (min-width: 900px) { .rozlozeni { grid-template-columns: 1.45fr 1fr; } }
+  .model { position: relative; margin-inline: clamp(-20px, -1.4vw, 0px); aspect-ratio: 1162 / 1288; }
+  .model :global(img) { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+  .model :global([data-stav] img) { opacity: 0; }
+  .model :global([data-stav].videt img) { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) { .model :global([data-stav] img) { transition: opacity 0.18s; } }
+
+  button { padding: 0; border: 0; border-radius: 0; font: inherit; cursor: pointer; }
+  .prepinac { display: grid; grid-template-columns: 1fr 1fr; max-width: 560px; margin-top: clamp(24px, 3vw, 36px); border: 2px solid var(--bila); }
+  .prepinac button { min-height: 60px; padding: 8px 14px; background: transparent; color: inherit; font-size: 20px; line-height: 1.2; font-weight: 700; }
+  .prepinac [aria-pressed='true'] { background: var(--bila); color: var(--grafit); }
+  .znacka { position: absolute; transform: translateY(-50%); width: 34px; height: 34px; font-size: 17px; font-weight: 800; }
+  /* Větší plocha pro prst, sousední čísla se přitom nepřekrývají. */
+  .znacka::after { content: ''; position: absolute; inset: -3px -8px; }
+  .znacka, .cislo { background: var(--bila); color: var(--grafit); }
+  .znacka[aria-pressed='true'], [aria-pressed='true'] .cislo { background: var(--cervena); color: var(--bila); }
+
+  ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid #4a5355; }
+  li { border-bottom: 1px solid #4a5355; }
+  li button { display: flex; align-items: flex-start; gap: 18px; width: 100%; padding: 15px 14px 16px 0; background: transparent; color: inherit; line-height: 1.4; text-align: left; }
+  .cislo { display: flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; font-size: 20px; font-weight: 800; }
+  li strong { display: block; font-size: 22px; line-height: 1.25; }
+  .veta, .poznamka { color: #c3cac7; }
+  .popisek { color: #aeb7b3; font-size: 14px; line-height: 20px; }
+  .poznamka { max-width: 720px; margin-top: 26px; }
+</style>

@@ -1,0 +1,94 @@
+---
+import Obraz from './Obraz.astro';
+import rovina from '../assets/terasa-na-rovine.jpg';
+import svah from '../assets/konstrukce-terasy-do-svahu.jpg';
+import balkon from '../assets/drevena-podlaha-v-lodzii.jpg';
+import vymena from '../assets/vymena-terasovych-prken.jpg';
+import { cenaOd, kc } from '../lib/cena.js';
+
+const od = (sluzba) => `od ${kc(cenaOd(sluzba))}/m² s DPH`;
+
+const sluzby = [
+  {
+    klic: 'rovina',
+    nazev: 'Terasa na rovině',
+    text: 'Dřevěná nebo WPC terasa u domu či chaty na klíč. Připravíme podklad, postavíme konstrukci a položíme prkna v úrovni dveří, ať vyjdete rovnou z obýváku.',
+    odkaz: ['/cena-drevene-terasy', 'Kolik stojí terasa'],
+    cena: od('rovina'),
+    akce: 'Spočítat',
+    foto: rovina,
+    alt: 'Dřevěná terasa na rovině u domu s tmavým obkladem',
+  },
+  {
+    klic: 'svah',
+    nazev: 'Terasa do svahu',
+    text: 'Z kopce uděláme rovné místo na stůl. Terasa stojí na dřevěných nohách a zemních vrutech, takže nemusíte svah zavážet ani betonovat opěrnou zeď.',
+    odkaz: ['/terasa-do-svahu', 'Jak stavíme ve svahu'],
+    cena: od('svah'),
+    akce: 'Spočítat',
+    foto: svah,
+    alt: 'Konstrukce dřevěné terasy ve svahu, prkna jsou zatím jen u domu',
+  },
+  {
+    klic: 'balkon',
+    nazev: 'Balkon, lodžie, střešní terasa',
+    text: 'Dřevěná podlaha na balkon, do lodžie nebo na terasu nad garáží. Ve starém domě i v novostavbě. Položíme ji tak, aby pod ní odtékala voda.',
+    odkaz: ['/terasa-na-balkon-lodzii', 'Co na balkoně hlídáme'],
+    cena: 'Cena podle fotek',
+    akce: 'Vybrat',
+    foto: balkon,
+    alt: 'Dřevěná podlaha z modřínových prken v lodžii bytového domu',
+  },
+  {
+    klic: 'vymena',
+    nazev: 'Nová prkna místo starých',
+    text: 'Prkna se kroutí, praskají nebo hnijí? Zkontrolujeme konstrukci, vyměníme, co dosloužilo, a položíme nové dřevo nebo WPC.',
+    odkaz: ['/vymena-terasovych-prken', 'Kdy stačí jen prkna'],
+    cena: od('vymena'),
+    akce: 'Spočítat',
+    foto: vymena,
+    alt: 'Výměna starých šedých terasových prken za nová',
+  },
+];
+---
+<section class="cast">
+  <div class="obsah">
+    <h2>Co pro vás postavíme</h2>
+    <ul>
+      {sluzby.map((s) => (
+        <li>
+          <Obraz foto={s.foto} alt={s.alt} sizes="(min-width: 1312px) 576px, (min-width: 700px) 45vw, calc(100vw - 40px)" />
+          <h3>{s.nazev}</h3>
+          <p>{s.text}</p>
+          <p class="vic"><a href={s.odkaz[0]}>{s.odkaz[1]}</a></p>
+          <a class="cena" href="#cena" data-sluzba={s.klic}>
+            <span>{s.cena}</span><span class="akce">{s.akce}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  ul { display: grid; gap: 48px 32px; margin-top: 44px; }
+  @media (min-width: 700px) { ul { grid-template-columns: 1fr 1fr; } }
+  li { display: flex; flex-direction: column; }
+  h3 { margin: 22px 0 6px; font-size: 32px; line-height: 1.1; font-weight: 800; font-stretch: 80%; }
+  p { max-width: 560px; margin-bottom: 8px; }
+  .vic { flex: 1; margin-bottom: 14px; }
+  .vic a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 700; text-underline-offset: 4px; }
+  .cena {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 56px;
+    border-top: 3px solid var(--grafit);
+    color: inherit;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .akce { color: var(--cervena); }
+  .cena:hover .akce { text-decoration: underline; text-underline-offset: 4px; }
+</style>

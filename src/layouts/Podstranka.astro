@@ -1,0 +1,63 @@
+---
+import Stranka from './Stranka.astro';
+import Hlavicka from '../components/Hlavicka.astro';
+import Obraz from '../components/Obraz.astro';
+import { podstranky } from '../data/stranky.js';
+
+const { titulek, popis, nadpis, uvod, sluzba, foto, alt, tlacitko = 'Spočítat cenu', cil = 'cena' } = Astro.props;
+const tady = Astro.url.pathname.replace(/\.html$/, '');
+---
+<Stranka titulek={titulek} popis={popis}>
+  <main>
+    <section class="uvod tmava">
+      <div class="obsah">
+        <Hlavicka />
+        <div class="rozlozeni">
+          <div>
+            <h1>{nadpis}</h1>
+            <p>{uvod}</p>
+            <a class="tlacitko" href={`/?sluzba=${sluzba}#${cil}`}>{tlacitko}</a>
+          </div>
+          <Obraz foto={foto} alt={alt} prednostne sizes="(min-width: 1312px) 600px, (min-width: 900px) 48vw, calc(100vw - 40px)" />
+        </div>
+      </div>
+    </section>
+
+    <slot />
+
+    <section class="cast tmava">
+      <div class="obsah vyzva">
+        <div>
+          <h2>Pošlete nám dvě fotky</h2>
+          <p class="perex">Do dvou pracovních dnů vám napíšeme, kolik to zhruba bude stát. Nebo zavolejte: <a href="tel:+420777557622">777 557 622</a></p>
+          <a class="tlacitko" href={`/?sluzba=${sluzba}#poptavka`}>Poslat fotky místa</a>
+        </div>
+        <nav aria-label="Související stránky">
+          <ul>
+            {podstranky.filter(([adresa]) => adresa !== tady).map(([adresa, nazev]) => <li><a href={adresa}>{nazev}</a></li>)}
+          </ul>
+        </nav>
+      </div>
+    </section>
+  </main>
+</Stranka>
+
+<style>
+  .uvod .obsah { padding-block: 20px clamp(44px, 5vw, 72px); }
+  .rozlozeni { display: grid; align-items: center; gap: 36px 56px; margin-top: clamp(28px, 4vw, 56px); }
+  .rozlozeni > * { min-width: 0; }
+  h1 { font-size: clamp(46px, 6vw, 86px); line-height: 0.96; letter-spacing: -0.01em; text-wrap: balance; }
+  .uvod p { max-width: 560px; margin: 22px 0 28px; color: #dfe3e1; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.5; }
+
+  .vyzva { display: grid; gap: 36px 64px; }
+  .vyzva .perex { max-width: 620px; margin: 18px 0 28px; }
+  .vyzva .perex a { color: inherit; font-weight: 700; white-space: nowrap; }
+  ul { border-top: 1px solid #4a5355; }
+  li { border-bottom: 1px solid #4a5355; }
+  li a { display: flex; align-items: center; min-height: 60px; color: inherit; font-size: 21px; font-weight: 700; text-decoration: none; }
+  li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  @media (min-width: 900px) {
+    .rozlozeni { grid-template-columns: 1fr 1.1fr; }
+    .vyzva { grid-template-columns: 1.4fr 1fr; }
+  }
+</style>

@@ -1,0 +1,62 @@
+---
+import Podstranka from '../layouts/Podstranka.astro';
+import Cast from '../components/Cast.astro';
+import Otazky from '../components/Otazky.astro';
+import VelkyObraz from '../components/VelkyObraz.astro';
+import foto from '../assets/drevena-podlaha-v-lodzii.jpg';
+import fotoStavby from '../assets/drevena-stresni-terasa.jpg';
+
+const otazky = [
+  ['Můžete položit dřevo přímo na starou dlažbu?', 'Ano, když dlažba drží a voda po ní odtéká. Uvolněné dlaždice je potřeba nejdřív opravit.'],
+  ['Nebude pod prkny hnít špína?', 'Listí a prach propadnou mezerami. Voda většinu odnese k odtoku, jednou za rok ale zkontrolujte, že je volný.'],
+  ['Nestačí čtverce z hobby marketu?', 'Na malou krytou lodžii mohou stačit. Prkna na roštu dávají smysl, když chcete rovnou plochu bez spojů po třiceti centimetrech nebo potřebujete vyrovnat spád.'],
+  ['Děláte i zábradlí a zastřešení?', 'Pošlete fotku a řekněte nám, co řešíte. Napíšeme vám, jestli to umíme udělat zároveň s podlahou.'],
+];
+---
+<Podstranka
+  titulek="Dřevěná podlaha na balkon, lodžii a střešní terasu"
+  popis="Položíme dřevo nebo WPC na balkon, do lodžie i na terasu nad garáží. Starý dům i novostavba, Ústí nad Orlicí a okolí. Cena podle fotek."
+  nadpis="Dřevěná podlaha na balkon, lodžii a střešní terasu"
+  uvod="Studená dlažba nebo holý beton? Položíme na ně prkna, po kterých se chodí i bosky. V rodinném domě, v bytě, ve staré zástavbě i v novostavbě."
+  sluzba="balkon"
+  foto={foto}
+  alt="Modřínová podlaha v lodžii bytového domu"
+  tlacitko="Poslat fotky"
+  cil="poptavka"
+>
+  <Cast nadpis="Kam podlahu položíme">
+    <dl>
+      <div><dt>Balkon</dt><dd>Lehký rošt a prkna přes celou plochu, s otvorem nebo poklopem u odtoku.</dd></div>
+      <div><dt>Lodžie</dt><dd>Je krytá, dřevo tu méně moká. Prkna přiřízneme na míru ke stěnám a necháme u nich spáru.</dd></div>
+      <div><dt>Střešní terasa a terasa nad garáží</dt><dd>Největší plocha a nejvíc vody. Rošt vyrovnáme na stavitelných terčích, aby byla podlaha rovná, i když má střecha pod ní spád.</dd></div>
+    </dl>
+  </Cast>
+  <Cast nadpis="Nejdřív se díváme pod podlahu" seda>
+    <p>Dřevěná podlaha vodu nezadrží. Proteče mezi prkny a odvést ji musí hydroizolace a odtok pod nimi. Proto před nabídkou zkontrolujeme tyhle čtyři věci:</p>
+    <dl>
+      <div><dt>Hydroizolace</dt><dd>Musí být hotová a v pořádku, než přijedeme. Sami ji neděláme ani neopravujeme, zařídíte si ji předem u izolatéra.</dd></div>
+      <div><dt>Spád a odtok</dt><dd>Voda má téct od domu a k odtoku se musíte dostat i po položení prken.</dd></div>
+      <div><dt>Výška prahu</dt><dd>Od izolace ke dveřím se musí vejít rošt i prkna. Když je místa málo, zvolíme nižší konstrukci.</dd></div>
+      <div><dt>Nosnost a zábradlí</dt><dd>Dřevo je lehčí než betonová dlažba. Novou podlahou se ale zvedne úroveň, takže přeměříme, jestli je zábradlí pořád dost vysoké.</dd></div>
+    </dl>
+  </Cast>
+  <VelkyObraz foto={fotoStavby} alt="Dřevěná střešní terasa rodinného domu se zábradlím" />
+  <Cast nadpis="Jak podlahu skládáme">
+    <p>Do izolace nevrtáme. Rošt na ní volně leží na pryžových podložkách nebo terčích a drží ho vlastní váha a tvar plochy. Pod prkny zůstane mezera, kterou teče voda a proudí vzduch.</p>
+    <p>Jednu část necháme rozebíratelnou, abyste mohli vyčistit odtok.</p>
+  </Cast>
+  <Cast nadpis="Bydlíte v bytě?" seda>
+    <p>Balkon a lodžie bývají společnou částí domu, i když je používáte jen vy. Než podlahu objednáte, domluvte se se společenstvím vlastníků nebo družstvem. Zeptejte se i na požární pravidla vašeho domu.</p>
+    <p>Pro jednání vám připravíme krátký popis: z čeho podlaha je, kolik váží a že do konstrukce domu nezasahuje.</p>
+  </Cast>
+  <Cast nadpis="Jaký materiál">
+    <p>Do lodžie se hodí skoro cokoli, i levnější modřín. Na balkon a střešní terasu, kam svítí a prší celý den, dejte modřín s olejem, tvrdou exotiku nebo WPC. WPC se na přímém slunci víc zahřívá, u jižního balkonu na to myslete. <a href="/drevo-na-terasu">Porovnání všech materiálů</a></p>
+  </Cast>
+  <Cast nadpis="Kolik to stojí" seda>
+    <p>Každý balkon posuzujeme zvlášť a cenu vám napíšeme podle fotek. U malé plochy totiž nerozhoduje tolik dřevo jako doprava, řezání na míru a cesta s materiálem nahoru.</p>
+    <p>Vyfoťte celou plochu, dveře s prahem a odtok. Připište přibližné rozměry a patro.</p>
+  </Cast>
+  <Cast nadpis="Na co se lidé ptají">
+    <Otazky otazky={otazky} />
+  </Cast>
+</Podstranka>

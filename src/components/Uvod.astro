@@ -1,0 +1,68 @@
+---
+import { getImage } from 'astro:assets';
+import Hlavicka from './Hlavicka.astro';
+import siroky from '../assets/terasa-ve-svahu-u-domu.jpg';
+import mobil from '../assets/terasa-ve-svahu-u-domu-mobil.jpg';
+
+// Na telefonu se načítá výřez na výšku, ať se nestahují části, které nejsou vidět.
+const naMobil = { src: mobil, widths: [480, 720, 900] };
+const naPocitac = { src: siroky, widths: [1280, 1920, 2720] };
+const [mobilAvif, mobilWebp, pocitacAvif, pocitacWebp, zaloha] = await Promise.all([
+  getImage({ ...naMobil, format: 'avif', quality: 55 }),
+  getImage({ ...naMobil, format: 'webp', quality: 72 }),
+  getImage({ ...naPocitac, format: 'avif', quality: 55 }),
+  getImage({ ...naPocitac, format: 'webp', quality: 72 }),
+  getImage({ src: siroky, width: 1600, format: 'jpg', quality: 75 }),
+]);
+const uzky = '(max-width: 600px)';
+const velikostMobil = 'max(100vw, 59svh)';
+const velikostPocitac = 'max(100vw, 177svh)';
+---
+<section class="uvod tmava">
+  <picture>
+    <source media={uzky} type="image/avif" srcset={mobilAvif.srcSet.attribute} sizes={velikostMobil} />
+    <source media={uzky} type="image/webp" srcset={mobilWebp.srcSet.attribute} sizes={velikostMobil} />
+    <source type="image/avif" srcset={pocitacAvif.srcSet.attribute} sizes={velikostPocitac} />
+    <source type="image/webp" srcset={pocitacWebp.srcSet.attribute} sizes={velikostPocitac} />
+    <img src={zaloha.src} width="2720" height="1536" alt="Dřevěná terasa na nohách ve svahu u domu" fetchpriority="high" />
+  </picture>
+  <div class="obsah">
+    <Hlavicka domu />
+    <div>
+      <h1>Stavíme<br />dřevěné terasy</h1>
+      <div class="vyzva">
+        <p>Na klíč u domu, ve svahu i na balkoně. Od podkladu po poslední prkno, v&nbsp;Ústí nad Orlicí a&nbsp;50&nbsp;km okolo.</p>
+        <a class="tlacitko" href="#cena">Spočítat cenu</a>
+      </div>
+    </div>
+  </div>
+</section>
+<p class="popisek"><span class="obsah">Vizualizace</span></p>
+
+<style>
+  .uvod { --popisek: 34px; position: relative; overflow: hidden; background: var(--grafit); color: var(--bila); }
+  .uvod img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 62% 50%; }
+  .uvod::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgb(21 25 26 / 0.62) 0%, rgb(21 25 26 / 0) 22%, rgb(21 25 26 / 0) 34%, rgb(21 25 26 / 0.9) 100%);
+  }
+  /* Obraz s popiskem vyplní právě jednu obrazovku, tlačítko je vidět i na malém telefonu. */
+  .uvod .obsah {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+    min-height: clamp(540px, calc(100svh - var(--popisek)), 1000px);
+    padding-block: 20px clamp(32px, 5vw, 72px);
+  }
+  h1 { font-size: clamp(min(56px, 16.8vw), 8.4vw, 124px); line-height: 0.92; letter-spacing: -0.015em; }
+  .vyzva { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 26px 48px; margin-top: 22px; }
+  .vyzva p { flex: 1 1 320px; max-width: 600px; font-size: clamp(20px, 1.75vw, 24px); line-height: 1.42; }
+  .popisek { background: var(--grafit); color: #aeb7b3; font-size: 14px; line-height: 20px; }
+  .popisek span { display: block; padding-bottom: 14px; }
+</style>

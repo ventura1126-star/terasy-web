@@ -1,0 +1,22 @@
+---
+import { podstranky } from '../data/stranky.js';
+---
+<footer class="tmava">
+  <div class="obsah">
+    <nav aria-label="Další stránky">
+      {podstranky.map(([adresa, nazev]) => <a href={adresa}>{nazev}</a>)}
+    </nav>
+    <p>
+      Staví Mistři dřeva s.r.o., Sokolská 230, 562&nbsp;04 Ústí nad Orlicí, IČO&nbsp;14262274,{' '}
+      <a href="mailto:info@mistridreva.cz">info@mistridreva.cz</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer { background: #1f2526; color: #c3cac7; font-size: 17px; }
+  .obsah { padding-block: 30px; }
+  nav { display: flex; flex-wrap: wrap; gap: 0 32px; margin-bottom: 14px; }
+  a { color: var(--bila); }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; }
+</style>

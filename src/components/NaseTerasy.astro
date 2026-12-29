@@ -1,0 +1,43 @@
+---
+import { Picture } from 'astro:assets';
+import terasy from '../data/nase-terasy.json';
+import { zkusebni } from '../data/nastaveni.js';
+
+// Jen skutečné fotky. Soubor patří do src/assets/nase-terasy a záznam do src/data/nase-terasy.json:
+// { "foto": "letohrad-svah.jpg", "popis": "Terasa ve svahu, pohled zboku", "obec": "…", "m2": 24, "drevo": "modřín" }
+const soubory = import.meta.glob('../assets/nase-terasy/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' });
+const hotove = terasy.map((t) => ({ ...t, foto: soubory[`../assets/nase-terasy/${t.foto}`] }));
+const dost = hotove.length >= 3;
+const prazdne = ['Vaše fotka: terasa ve svahu, zboku', 'Vaše fotka: terasa u domu', 'Vaše fotka: konstrukce při stavbě'];
+---
+{(dost || zkusebni) && (
+  <section class="cast seda">
+    <div class="obsah">
+      <h2>Naše terasy</h2>
+      <div class="fotky">
+        {dost
+          ? hotove.map((t) => (
+              <figure>
+                <Picture src={t.foto} alt={t.popis} formats={['avif', 'webp']} widths={[400, 800, 1200]} sizes="(min-width: 700px) 30vw, calc(100vw - 40px)" loading="lazy" />
+                <figcaption>{t.obec}, {t.m2}&nbsp;m², {t.drevo}</figcaption>
+              </figure>
+            ))
+          : prazdne.map((p) => (
+              <figure>
+                <div>{p}</div>
+                <figcaption>[obec, m², dřevo]</figcaption>
+              </figure>
+            ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .fotky { display: grid; gap: 28px 20px; margin-top: 40px; }
+  @media (min-width: 700px) { .fotky { grid-template-columns: repeat(3, 1fr); } }
+  figure { margin: 0; min-width: 0; }
+  figure :global(img) { height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  figure div { display: flex; align-items: flex-end; aspect-ratio: 4 / 3; padding: 18px 20px; background: #cdd3d0; color: #3d4644; }
+  figcaption { padding-top: 10px; font-weight: 700; }
+</style>

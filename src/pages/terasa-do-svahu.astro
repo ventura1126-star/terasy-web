@@ -1,0 +1,56 @@
+---
+import Podstranka from '../layouts/Podstranka.astro';
+import Cast from '../components/Cast.astro';
+import Otazky from '../components/Otazky.astro';
+import TabulkaRozpeti from '../components/TabulkaRozpeti.astro';
+import VelkyObraz from '../components/VelkyObraz.astro';
+import foto from '../assets/terasa-ve-svahu-u-domu.jpg';
+import fotoStavby from '../assets/konstrukce-terasy-do-svahu.jpg';
+import { cenaOd, kc } from '../lib/cena.js';
+
+const otazky = [
+  ['Potřebuje vyvýšená terasa povolení?', 'Záleží na výšce, ploše a vzdálenosti od sousedů. Ověříme to na stavebním úřadě dřív, než podepíšete smlouvu.'],
+  ['Musí mít terasa zábradlí?', 'Když se z ní dá spadnout z větší výšky, ano. Zpravidla se to řeší už od půl metru nad zemí. Změříme to a zábradlí dáme rovnou do nabídky.'],
+  ['Co bude pod terasou?', 'Volný prostor. Můžete tam uložit dřevo nebo nářadí, nebo ho zakrýt laťováním. Trávu nahradíme textilií a štěrkem.'],
+  ['Jde terasa přichytit k domu?', 'Někdy ano. U zateplené fasády ale často vyjde líp konstrukce, která stojí sama těsně vedle domu.'],
+  ['Dostanete se do kopce s materiálem?', 'Napište nám, kam až dojede dodávka. Nošení po svahu umíme, jen ho musíme započítat předem.'],
+];
+---
+<Podstranka
+  titulek="Terasa ve svahu na dřevěné konstrukci bez betonování"
+  popis={`Postavíme vyvýšenou terasu do svahu na dřevěných nohách a zemních vrutech. Od ${kc(cenaOd('svah'))}/m² s DPH, Ústí nad Orlicí a 50 km okolo.`}
+  nadpis="Terasa ve svahu"
+  uvod="Dům nebo chata v kopci a není kam dát stůl? Postavíme rovnou terasu na nohách. Svah pod ní zůstane, jak je."
+  sluzba="svah"
+  foto={foto}
+  alt="Dřevěná terasa na nohách ve svahu u domu"
+>
+  <Cast nadpis="Proč na nohách">
+    <p>Zahradu ve svahu můžete srovnat navážkou a opěrnou zdí, třeba ze ztraceného bednění. Znamená to bagr, beton a hodně odvezené nebo dovezené hlíny.</p>
+    <p>Dřevěná konstrukce svah jen překročí. Nohy mají různou délku a nahoře je rovina. Voda dál teče po terénu a kořeny stromů zůstanou na místě.</p>
+  </Cast>
+  <VelkyObraz foto={fotoStavby} alt="Nosná konstrukce terasy ve svahu při stavbě" />
+  <Cast nadpis="Z čeho je konstrukce" seda>
+    <dl>
+      <div><dt>Zemní vruty</dt><dd>Ocelové šrouby zavrtané do země. Nečeká se na vyzrání betonu a dají se zase vyšroubovat. Do skály nebo navážky se nehodí, tam navrhneme betonové patky.</dd></div>
+      <div><dt>Dřevěné nohy a vzpěry</dt><dd>Stojí na ocelových botkách nad zemí, aby spodek dřeva nezůstával mokrý. Vzpěry brání tomu, aby se terasa houpala.</dd></div>
+      <div><dt>Nosné trámy a hranoly</dt><dd>Rozměr a rozteč se řídí výškou a rozponem. Shora je chrání páska.</dd></div>
+      <div><dt>Prkna</dt><dd>Modřín, WPC nebo exotika. Mezery mezi nimi pustí vodu dolů.</dd></div>
+    </dl>
+  </Cast>
+  <Cast nadpis="Kolik stojí terasa ve svahu">
+    <TabulkaRozpeti popisek="Orientační cena s materiálem, montáží, dopravou a DPH" sluzba="svah" plochy={[15, 24, 30, 40]} />
+    <p>Nejvíc rozhoduje výška, zemina a přístup. Schody a zábradlí ukážeme v nabídce jako samostatné položky, ať vidíte, co stojí kolik.</p>
+  </Cast>
+  <Cast nadpis="Jak stavba probíhá" seda>
+    <ol class="kroky">
+      <li><strong>Fotky a hrubá cena</strong><span>Pošlete pohled zboku a od domu. Zboku je vidět, jak moc terén klesá.</span></li>
+      <li><strong>Zaměření svahu</strong><span>Změříme výšky, vyzkoušíme zeminu a domluvíme velikost i dřevo.</span></li>
+      <li><strong>Vruty a konstrukce</strong><span>Osadíme základy a postavíme nosnou část. V téhle chvíli si ji můžete projít s námi.</span></li>
+      <li><strong>Prkna a předání</strong><span>Položíme prkna, uklidíme a řekneme vám, jak se o dřevo starat.</span></li>
+    </ol>
+  </Cast>
+  <Cast nadpis="Na co se lidé ptají">
+    <Otazky otazky={otazky} />
+  </Cast>
+</Podstranka>

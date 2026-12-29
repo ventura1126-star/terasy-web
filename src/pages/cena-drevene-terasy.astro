@@ -1,0 +1,64 @@
+---
+import Podstranka from '../layouts/Podstranka.astro';
+import Cast from '../components/Cast.astro';
+import Otazky from '../components/Otazky.astro';
+import TabulkaRozpeti from '../components/TabulkaRozpeti.astro';
+import foto from '../assets/terasa-na-rovine.jpg';
+import { dreva } from '../data/volby.js';
+import { cislo, dphProcent, kc, nejmensiZakazkaSDph, plochaNejmensiZakazky, rozpetiText, zaMetr } from '../lib/cena.js';
+
+const otazky = [
+  ['Kolik stojí samotná práce za m²?', 'Montáž bez materiálu neúčtujeme jednou sazbou, protože rovný dvorek a prudký svah nejsou stejná práce. V nabídce ji najdete jako vlastní položku.'],
+  ['Můžu si prkna koupit sám?', 'Domluvit se dá. Předem ale musíme vědět, jaká to jsou, kolik jich je a jak byla uložená.'],
+  ['Kdy se platí?', '50 % při podpisu, 40 % po dokončení konstrukce a 10 % po předání.'],
+  ['Proč u vás vidím cenu od do?', 'Podle tří údajů umíme cenu odhadnout, ale ne vidět vaši zem a přístup. Po zaměření dostanete jednu částku.'],
+  ['Proč je DPH 12 %?', 'Snížená sazba platí pro stavební práce na domech k bydlení. U chaty nebo firmy ji předem ověříme.'],
+];
+---
+<Podstranka
+  titulek="Dřevěná terasa: cena za m² a za 20 m² na klíč 2027"
+  popis="Kolik stojí terasa na klíč? Ceny za m² pro modřín, WPC a exotiku včetně montáže a DPH. Příklady pro 15, 20, 30 a 40 m² a výpočet online."
+  nadpis="Kolik stojí dřevěná terasa"
+  uvod={`Modřínová terasa na rovině začíná na ${kc(zaMetr('rovina', 'modrin'))} za m². Je v tom materiál, konstrukce, montáž, doprava i DPH.`}
+  sluzba="rovina"
+  foto={foto}
+  alt="Dřevěná terasa na rovině u domu"
+>
+  <Cast nadpis="Cena terasy za m²">
+    <div class="tabulka">
+      <table>
+        <caption>Orientační cena od, v Kč za m² s materiálem, montáží, dopravou a DPH {dphProcent} %</caption>
+        <thead><tr><th scope="col">Materiál</th><th scope="col">Na rovině</th><th scope="col">Do svahu</th><th scope="col">Výměna prken</th></tr></thead>
+        <tbody>
+          {Object.entries(dreva).map(([klic, d]) => (
+            <tr><th scope="row">{d.nazev}</th>{['rovina', 'svah', 'vymena'].map((s) => <td>{cislo(zaMetr(s, klic))}</td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>Nejmenší zakázka vychází na {kc(nejmensiZakazkaSDph)} s DPH. U terasy pod {plochaNejmensiZakazky} m² proto cena za metr stoupne.</p>
+  </Cast>
+  <Cast nadpis="Kolik stojí terasa 20 m²" seda>
+    <TabulkaRozpeti popisek="Celková cena s DPH" sluzba="rovina" plochy={[15, 20, 30, 40]} prvni="Plocha na rovině" />
+    <p>Stejně velká terasa <strong>ve svahu</strong> stojí víc kvůli vyšší konstrukci. Modřínová o 20 m² vyjde na {rozpetiText('svah', 'modrin', 20)}. <a href="/terasa-do-svahu">Terasa ve svahu</a></p>
+  </Cast>
+  <Cast nadpis="Co cenu zvedá">
+    <dl>
+      <div><dt>Měkká zem nebo navážka</dt><dd>Potřebuje hlubší nebo hustší základy.</dd></div>
+      <div><dt>Špatný přístup</dt><dd>Když dodávka nedojede k domu, materiál nosíme.</dd></div>
+      <div><dt>Výška nad terénem</dt><dd>Vyšší terasa má silnější konstrukci, schody a zábradlí.</dd></div>
+      <div><dt>Členitý tvar</dt><dd>Šikmé rohy, sloupy a stromy znamenají víc řezání a prořezu.</dd></div>
+    </dl>
+  </Cast>
+  <Cast nadpis="Na čem ušetřit a na čem ne" seda>
+    <p>Ušetřit můžete tvarem a dřevem. Obdélník z modřínu bez zbytečných koutů je nejlevnější terasa, která dobře slouží.</p>
+    <p>Na podkladu a konstrukci nešetřete. Prkna se dají za pár let vyměnit, ale nakloněnou konstrukci musíte rozebrat celou.</p>
+  </Cast>
+  <Cast nadpis="Co v ceně je">
+    <p>Příprava podkladu, konstrukce, prkna, spojovací materiál, montáž, doprava a úklid.</p>
+    <p>Schody, zábradlí a zastřešení počítáme zvlášť, protože je nepotřebuje každý. V rozpočtu uvidíte práci i materiál po položkách.</p>
+  </Cast>
+  <Cast nadpis="Na co se lidé ptají" seda>
+    <Otazky otazky={otazky} />
+  </Cast>
+</Podstranka>

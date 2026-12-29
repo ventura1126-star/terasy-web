@@ -1,0 +1,19 @@
+---
+import { rozpetiText } from '../lib/cena.js';
+import { dreva } from '../data/volby.js';
+const { popisek, sluzba, plochy, prvni = 'Plocha' } = Astro.props;
+const sloupce = ['modrin', 'wpc', 'garapa'];
+---
+<div class="tabulka">
+  <table>
+    <caption>{popisek}</caption>
+    <thead>
+      <tr><th scope="col">{prvni}</th>{sloupce.map((d) => <th scope="col">{dreva[d].nazev}</th>)}</tr>
+    </thead>
+    <tbody>
+      {plochy.map((m2) => (
+        <tr><th scope="row">{m2}&nbsp;m²</th>{sloupce.map((d) => <td>{rozpetiText(sluzba, d, m2)}</td>)}</tr>
+      ))}
+    </tbody>
+  </table>
+</div>

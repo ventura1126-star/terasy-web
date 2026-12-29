@@ -1,0 +1,19 @@
+{
+  "napoveda": "Ceny jsou v Kč za m² bez DPH. Měňte jen čísla. Web si z nich spočítá kalkulačku, ceny u služeb i tabulky.",
+  "dph_procent": 12,
+  "nejmensi_zakazka_kc": 60000,
+  "rozpeti_dolu_procent": 5,
+  "rozpeti_nahoru_procent": 15,
+  "drevo_kc_za_m2": {
+    "modrin": 4200,
+    "wpc": 4950,
+    "garapa": 5950,
+    "massaranduba": 5900,
+    "bangkirai": 6100
+  },
+  "priplatek_kc_za_m2": {
+    "rovina": 0,
+    "svah": 2300,
+    "vymena": 350
+  }
+}

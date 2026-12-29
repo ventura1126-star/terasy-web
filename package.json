@@ -1,0 +1,17 @@
+{
+  "name": "terasy-od-tesaru",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test",
+    "slozka": "astro build && node nastroje/slozka-pro-nahrani.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "astro": "^7.5.4",
+    "sharp": "^0.35.6"
+  }
+}

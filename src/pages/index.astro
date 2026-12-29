@@ -1,0 +1,54 @@
+---
+import Stranka from '../layouts/Stranka.astro';
+import Uvod from '../components/Uvod.astro';
+import Sluzby from '../components/Sluzby.astro';
+import Skladba from '../components/Skladba.astro';
+import Vypocet from '../components/Vypocet.astro';
+import Dreva from '../components/Dreva.astro';
+import NaseTerasy from '../components/NaseTerasy.astro';
+import Postup from '../components/Postup.astro';
+import Otazky from '../components/Otazky.astro';
+import Poptavka from '../components/Poptavka.astro';
+import { rozpetiText } from '../lib/cena.js';
+
+const otazky = [
+  ['Kolik stojí terasa na klíč?', `Modřínová terasa na rovině o velikosti 24 m² vychází na ${rozpetiText('rovina', 'modrin', 24)} s materiálem, montáží, dopravou a DPH. Do svahu stojí stejná terasa víc, protože má vyšší konstrukci. Svoji velikost si spočítáte výš na stránce.`],
+  ['Může se cena ještě změnit?', 'Po zaměření dostanete rozpočet po položkách. Když narazíme na měkkou zem nebo špatný přístup, řekneme vám to před podpisem smlouvy.'],
+  ['Potřebuji na terasu povolení?', 'Zpevněná plocha u domu nebo chaty do 60 m² ho zpravidla nepotřebuje. Vyvýšenou nebo zastřešenou terasu předem ověříme na stavebním úřadě.'],
+  ['Děláte i podlahu na balkon a do lodžie?', 'Ano, v rodinném domě i v bytě. Každý balkon posoudíme zvlášť podle fotek. Hydroizolaci neděláme, musí být hotová, než začneme. V bytovém domě si změnu podlahy předem domluvte se společenstvím vlastníků.'],
+  ['Položíte prkna na starou dlažbu nebo beton?', 'Často ano, když podklad drží, nehoupe se a má spád od domu. Pošlete fotku celé plochy a detail prahu dveří.'],
+  ['Které dřevo na terasu vybrat?', 'Většině lidí doporučíme modřín. WPC, když nechcete natírat. Exotické dřevo k bazénu a na velký provoz.'],
+  ['Jak se o dřevěnou terasu starat?', 'Dřevo natřete olejem, když začne šednout, nebo ho necháte zestříbrnit. WPC stačí umýt.'],
+  ['Kdy je nejlepší terasu objednat?', 'Přes zimu. Zaměříme, nachystáme dřevo a na jaře stavíme mezi prvními.'],
+];
+---
+<Stranka
+  titulek="Dřevěné terasy na klíč, Ústí nad Orlicí | Terasy od tesařů"
+  popis="Stavíme dřevěné a WPC terasy na klíč: na rovině, do svahu, na balkon i střechu. Tesaři z Ústí nad Orlicí. Cenu si spočítáte na třech volbách."
+>
+  <main>
+    <Uvod />
+    <Sluzby />
+    <Skladba />
+    <Vypocet />
+    <Dreva />
+    <NaseTerasy />
+    <Postup />
+    <section class="cast seda">
+      <div class="obsah dvojice">
+        <h2>Na co se lidé ptají</h2>
+        <Otazky otazky={otazky} />
+      </div>
+    </section>
+    <section class="cast">
+      <div class="obsah dvojice">
+        <h2>Kde stavíme</h2>
+        <div class="text">
+          <p class="perex">Sídlíme v Ústí nad Orlicí a jezdíme zhruba 50 km okolo: Česká Třebová, Letohrad, Lanškroun, Žamberk, Choceň, Vysoké Mýto, Litomyšl, Svitavy, Polička, Moravská Třebová, Rychnov nad Kněžnou, Hlinsko i Chrudim.</p>
+          <p>Máte chatu kousek za hranicí? Zavolejte, u větší terasy se domluvíme.</p>
+        </div>
+      </div>
+    </section>
+    <Poptavka />
+  </main>
+</Stranka>

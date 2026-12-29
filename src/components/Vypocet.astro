@@ -1,0 +1,157 @@
+---
+import { Image, Picture } from 'astro:assets';
+import modrin from '../assets/terasova-prkna-modrin.jpg';
+import wpc from '../assets/terasova-prkna-wpc.jpg';
+import garapa from '../assets/terasova-prkna-garapa.jpg';
+import massaranduba from '../assets/terasova-prkna-massaranduba.jpg';
+import bangkirai from '../assets/terasova-prkna-bangkirai.jpg';
+import { dreva, sluzby, vychozi, plochaProSluzbu } from '../data/volby.js';
+import { kc, vysledek, zaMetr } from '../lib/cena.js';
+
+const fotky = { modrin, wpc, garapa, massaranduba, bangkirai };
+const v = vysledek(vychozi);
+---
+<section id="cena" class="cast seda">
+  <div class="obsah">
+    <h2>Kolik to bude stát</h2>
+    <form class="rozlozeni" autocomplete="off">
+      <div class="volby">
+        <fieldset>
+          <legend>Co potřebujete?</legend>
+          <div class="sluzby">
+            {Object.entries(sluzby).map(([klic, s]) => (
+              <label><input type="radio" name="sluzba" value={klic} checked={klic === vychozi.sluzba} />{s.volba}</label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Z čeho?</legend>
+          <div class="dreva">
+            {Object.entries(dreva).map(([klic, d]) => (
+              <label>
+                <input type="radio" name="drevo" value={klic} checked={klic === vychozi.drevo} />
+                <Image src={fotky[klic]} alt="" width={184} height={136} fit="cover" format="webp" quality={65} loading="lazy" />
+                <span><strong>{d.nazev}</strong> {d.veta}</span>
+                <strong class="cena">{kc(zaMetr('rovina', klic))}/m²</strong>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <div>
+          <label class="nadpis" for="plocha">Jak velká? <span data-plocha>{vychozi.plocha}&nbsp;m²</span></label>
+          <input id="plocha" name="plocha" type="range" min={plochaProSluzbu(vychozi.sluzba).nejmene} max="60" step="1" value={vychozi.plocha} aria-valuetext={`${vychozi.plocha} m²`} />
+        </div>
+      </div>
+      <div class="vysledek tmava">
+        <div class="prkna">
+          {Object.entries(fotky).map(([klic, foto]) => (
+            <Picture
+              src={foto}
+              alt={`Terasová prkna, ${dreva[klic].nazev}`}
+              formats={['avif', 'webp']}
+              fallbackFormat="jpg"
+              widths={[400, 640, 960]}
+              sizes="(min-width: 1312px) 480px, (min-width: 900px) 38vw, calc(100vw - 40px)"
+              quality={62}
+              loading="lazy"
+              pictureAttributes={{ 'data-foto': klic, hidden: klic !== vychozi.drevo }}
+            />
+          ))}
+          <span>Vizualizace</span>
+        </div>
+        <div class="castka" aria-live="polite">
+          <p data-souhrn>{v.souhrn}</p>
+          <p class="cislo"><span data-od>{v.od}</span><br /><span data-do>{v.do}</span></p>
+          <p class="poznamka" data-poznamka>{v.poznamka}</p>
+          <a class="tlacitko" href="#poptavka">Poslat fotky místa</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { vysledek } from '../lib/cena.js';
+  import { plochaProSluzbu, sluzby } from '../data/volby.js';
+
+  const formular = document.querySelector<HTMLFormElement>('#cena form')!;
+  const posuvnik = formular.querySelector<HTMLInputElement>('#plocha')!;
+  const pole = formular.elements as any;
+  let bylBalkon = pole.sluzba.value === 'balkon';
+
+  const napis = (co: string, text: string) =>
+    document.querySelectorAll(`[data-${co}]`).forEach((el) => { if (el.textContent !== text) el.textContent = text; });
+
+  function prepocitej() {
+    const sluzba = pole.sluzba.value;
+    const drevo = pole.drevo.value;
+    const balkon = sluzba === 'balkon';
+    if (balkon !== bylBalkon) {
+      const plocha = plochaProSluzbu(sluzba);
+      posuvnik.min = String(plocha.nejmene);
+      posuvnik.value = String(plocha.vychozi);
+      bylBalkon = balkon;
+    }
+    const plocha = Number(posuvnik.value);
+    const v = vysledek({ sluzba, drevo, plocha });
+    napis('souhrn', v.souhrn);
+    napis('od', v.od);
+    napis('do', v.do);
+    napis('poznamka', v.poznamka);
+    napis('plocha', `${plocha}\u00a0m²`);
+    posuvnik.setAttribute('aria-valuetext', `${plocha} m²`);
+    formular.classList.toggle('bez-cen', balkon);
+    formular.querySelectorAll<HTMLElement>('[data-foto]').forEach((f) => { f.hidden = f.dataset.foto !== drevo; });
+  }
+
+  function vyber(sluzba: string | null | undefined) {
+    if (!sluzba || !Object.hasOwn(sluzby, sluzba)) return;
+    pole.sluzba.value = sluzba;
+    prepocitej();
+  }
+
+  formular.addEventListener('input', prepocitej);
+  formular.addEventListener('submit', (e) => e.preventDefault());
+  // Spočítat u služby na této stránce a odkazy z podstránek (/?sluzba=svah#cena).
+  document.addEventListener('click', (e) => vyber((e.target as Element).closest<HTMLElement>('a[data-sluzba]')?.dataset.sluzba));
+  vyber(new URLSearchParams(location.search).get('sluzba'));
+  prepocitej();
+</script>
+
+<style>
+  .rozlozeni { display: grid; align-items: start; gap: 40px 56px; margin-top: 40px; }
+  .rozlozeni > * { min-width: 0; }
+  @media (min-width: 900px) { .rozlozeni { grid-template-columns: 1.35fr 1fr; } }
+  .volby { display: grid; gap: 34px; }
+  .volby > * { min-width: 0; }
+  fieldset { margin: 0; padding: 0; border: 0; }
+  legend, .nadpis { display: block; margin-bottom: 12px; padding: 0; font-size: 22px; line-height: 30px; font-weight: 700; }
+
+  /* Přepínače jsou skryté jen pohledem, klávesnice a čtečky je mají dál. */
+  input[type='radio'] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .sluzby label, .dreva label { position: relative; display: flex; align-items: center; }
+  label:has(input:checked) { background: var(--grafit); color: var(--bila); }
+  label:has(input:focus-visible) { outline: 3px solid var(--cervena); outline-offset: 3px; z-index: 1; }
+
+  .sluzby { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .sluzby label { min-height: 64px; padding: 10px 18px; border: 2px solid var(--grafit); font-size: 19px; line-height: 1.25; font-weight: 700; }
+  .sluzby label:not(:has(input:checked)) { background: var(--bila); }
+
+  .dreva { border-top: 1px solid #aab2ae; }
+  .dreva label { gap: 12px; padding: 10px; border-bottom: 1px solid #aab2ae; line-height: 1.35; }
+  .dreva img { flex: none; width: clamp(56px, 7vw, 92px); height: clamp(56px, 5vw, 68px); object-fit: cover; }
+  .dreva label > span { flex: 1; min-width: 0; }
+  .dreva span strong { display: block; font-size: 21px; }
+  .cena { flex: none; white-space: nowrap; }
+  .bez-cen .cena { display: none; }
+
+  input[type='range'] { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--cervena); }
+
+  .prkna { position: relative; aspect-ratio: 4 / 3; }
+  .prkna :global(img) { height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+  .prkna > span { position: absolute; right: 0; bottom: 0; padding: 6px 12px; background: var(--grafit); color: #dfe3e1; font-size: 14px; line-height: 20px; }
+  .castka { padding: clamp(24px, 2.6vw, 36px); }
+  .cislo { margin-top: 8px; font-size: clamp(38px, 3.6vw, 52px); line-height: 1.04; font-weight: 800; font-stretch: 78%; }
+  .poznamka { margin: 14px 0 24px; color: #c3cac7; }
+  .tlacitko { width: 100%; padding: 0 16px; }
+</style>
