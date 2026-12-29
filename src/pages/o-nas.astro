@@ -6,45 +6,47 @@ import foto from '../assets/o-nas/konstrukce-tiny-house.jpg';
 import tinyHouse from '../assets/o-nas/tiny-house-modrinova-fasada.jpg';
 import chalupa from '../assets/o-nas/podkrovi-stare-chalupy.jpg';
 import bytovka from '../assets/o-nas/bytovy-dum-ze-dreva.jpg';
+import chata from '../assets/o-nas/chata-krov-a-galerie.jpg';
+import strecha from '../assets/o-nas/strecha-u-litomysle.jpg';
+import pergola from '../assets/o-nas/tiny-house-s-pergolou.jpg';
 
 // Texty i fotky vycházejí z www.mistridreva.cz (29. 12. 2026).
 const web = 'https://www.mistridreva.cz/postaveno';
 const stavby = [
-  { foto: tinyHouse, alt: 'Malý dům se svislou modřínovou fasádou a velkým oknem', nazev: 'Tiny house s modřínovou fasádou', text: 'Návrh majitelů, naše provedení. Na velké fotce nahoře je jeho konstrukce.', odkaz: `${web}/tiny-house-modrinova-fasada-a-kulata-okna` },
-  { foto: chalupa, alt: 'Stará roubená chalupa s novou tmavou střechou a podkrovím', nazev: 'Podkroví staré chalupy', text: 'Stará střecha šla dolů. Postavili jsme nové podkroví pro celoroční bydlení.', odkaz: `${web}/rekonstrukce-podkrovi-starsi-chalupy` },
-  { foto: bytovka, alt: 'Dvoupatrová dřevěná konstrukce bytového domu při stavbě', nazev: 'Menší bytový dům', text: 'Dvoupatrová konstrukce z hranolů pro tři byty. Stála přibližně za 4 týdny.', odkaz: `${web}/mensi-bytovy-dum-ze-dreva` },
-];
-const lide = [
-  ['Richard Mužátko', '777 557 622', 'info@mistridreva.cz'],
-  ['Tomáš Musil', '737 973 004', 'tomas@mistridreva.cz'],
-  ['Milan Fišer', '777 557 663', 'mistridreva@seznam.cz'],
+  { foto: tinyHouse, alt: 'Malý dům se svislou modřínovou fasádou a velkým oknem', nazev: 'Tiny house s modřínovou fasádou', odkaz: 'tiny-house-modrinova-fasada-a-kulata-okna' },
+  { foto: chalupa, alt: 'Stará roubená chalupa s novou tmavou střechou', nazev: 'Podkroví staré chalupy', odkaz: 'rekonstrukce-podkrovi-starsi-chalupy' },
+  { foto: bytovka, alt: 'Dvoupatrová dřevěná konstrukce bytového domu při stavbě', nazev: 'Bytový dům ze dřeva', odkaz: 'mensi-bytovy-dum-ze-dreva' },
+  { foto: chata, alt: 'Dřevěný interiér chaty s odhaleným krovem, schodištěm a galerií', nazev: 'Chata v Pardubickém kraji', odkaz: 'rekreacni-chata-v-pardubickem-kraji' },
+  { foto: strecha, alt: 'Roubený dům s novou střechou z betonových tašek', nazev: 'Střecha u Litomyšle', odkaz: 'strecha-v-litomysli' },
+  { foto: pergola, alt: 'Malý dům na zahradě s masivní dřevěnou pergolou', nazev: 'Tiny house s pergolou', odkaz: 'tiny-house-pro-deti' },
 ];
 ---
 <Podstranka
   titulek="O nás: tesaři z Ústí nad Orlicí, kteří staví terasy"
-  popis="Terasy od tesařů staví Mistři dřeva z Ústí nad Orlicí. Stavíme chaty, chalupy, střechy a pergoly. Podívejte se, co máme za sebou a komu zavolat."
+  popis="Za Terasami od tesařů stojí skupina Mistři dřeva z Ústí nad Orlicí. Stavíme dřevostavby, chaty, chalupy a střechy. Terasy jsou jedna z našich služeb."
   nadpis="Jsme tesaři"
-  uvod="Terasy od tesařů staví Mistři dřeva z Ústí nad Orlicí. Běžně stavíme celé chaty a střechy. Na terase používáme stejné řemeslo."
+  uvod="Stavíme dřevostavby. Terasy jsou jedna z našich služeb a děláme je stejným řemeslem jako celé domy."
   sluzba="rovina"
   foto={foto}
   alt="Dřevěná konstrukce malého domu při stavbě"
   skutecna
 >
-  <Cast nadpis="Kdo jsme">
-    <p>V roce 2022 nás dohromady svedlo dřevo. Baví nás, že se s ním dá postavit skoro cokoli a že je šetrné k přírodě.</p>
-    <p>Od té doby stavíme rekreační chaty, chalupy, střechy, pergoly a dřevěné fasády. Umíme stavbu navrhnout, připravit projekt a postavit ji na klíč.</p>
+  <Cast nadpis="Náš příběh">
+    <p>V roce 2022 nás dohromady svedlo dřevo. Od té doby stavíme dřevostavby: rekreační chaty, chalupy a tiny house. K tomu děláme střechy, pergoly a dřevěné fasády.</p>
+    <p>Terasy nabízíme jako samostatnou službu. Postavíme je k nové dřevostavbě i k domu, který už dávno stojí.</p>
+    <p>Za Terasami od tesařů stojí skupina Mistři dřeva z Ústí nad Orlicí. Terasu vám tak staví tesaři, kteří umí postavit celý dům.</p>
   </Cast>
 
   <section class="seda">
     <div class="obsah stavby">
-      <h2>Co jsme už postavili</h2>
+      <h2>Stojí za námi skupina Mistři dřeva</h2>
       <ul>
         {stavby.map((s) => (
           <li>
-            <Picture src={s.foto} alt={s.alt} formats={['avif', 'webp']} fallbackFormat="jpg" widths={[400, 640, 800, 1080].filter((w) => w <= s.foto.width)} sizes="(min-width: 1312px) 400px, (min-width: 900px) 31vw, calc(100vw - 40px)" loading="lazy" />
-            <h3>{s.nazev}</h3>
-            <p>{s.text}</p>
-            <a href={s.odkaz}>Více o stavbě</a>
+            <a href={`${web}/${s.odkaz}`}>
+              <Picture src={s.foto} alt={s.alt} formats={['avif', 'webp']} fallbackFormat="jpg" widths={[400, 640, 800, 1080].filter((w) => w <= s.foto.width)} sizes="(min-width: 1312px) 400px, (min-width: 900px) 31vw, (min-width: 600px) 46vw, calc(100vw - 40px)" loading="lazy" />
+              <span>{s.nazev}</span>
+            </a>
           </li>
         ))}
       </ul>
@@ -52,39 +54,29 @@ const lide = [
     </div>
   </section>
 
-  <Cast nadpis="Proč chtít terasu od tesaře">
+  <Cast nadpis="Kontakt">
     <dl>
-      <div><dt>Rozumíme tomu, co je pod prkny</dt><dd>Terasa drží na konstrukci. Hranoly, sloupky a vaznice děláme i u střech a celých domů.</dd></div>
-      <div><dt>Poradíme si na špatně přístupném místě</dt><dd>K chatě v lese se větší technika nedostala. Konstrukci jsme přivezli připravenou a krov vynesli ručně.</dd></div>
-      <div><dt>Zvládneme i to okolo</dt><dd>Když budete k terase chtít pergolu, střechu nebo obklad domu, nemusíte hledat další firmu.</dd></div>
+      <div>
+        <dt>Richard Mužátko</dt>
+        <dd class="kontakt"><a href="tel:+420777557622">777 557 622</a><a href="mailto:info@mistridreva.cz">info@mistridreva.cz</a></dd>
+      </div>
     </dl>
-  </Cast>
-
-  <Cast nadpis="Komu zavolat" seda>
-    <dl>
-      {lide.map(([jmeno, telefon, posta]) => (
-        <div>
-          <dt>{jmeno}</dt>
-          <dd class="kontakt"><a href={`tel:+420${telefon.replaceAll(' ', '')}`}>{telefon}</a><a href={`mailto:${posta}`}>{posta}</a></dd>
-        </div>
-      ))}
-    </dl>
-    <p>Mistři dřeva s.r.o., Sokolská 230, 562&nbsp;04 Ústí nad Orlicí, IČO&nbsp;14262274. Terasy stavíme v Ústí nad Orlicí a do 50&nbsp;km okolo.</p>
+    <p>Mistři dřeva s.r.o., Sokolská 230, 562&nbsp;04 Ústí nad Orlicí, IČO&nbsp;14262274</p>
   </Cast>
 </Podstranka>
 
 <style>
   .stavby { padding-block: clamp(44px, 5vw, 76px); }
   h2 { font-size: clamp(34px, 3.7vw, 52px); line-height: 1.02; font-stretch: 78%; }
-  ul { display: grid; gap: 36px 24px; margin: 36px 0 0; padding: 0; list-style: none; }
+  ul { display: grid; gap: 28px 24px; margin: 36px 0 0; padding: 0; list-style: none; }
   li { min-width: 0; }
   li :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
-  h3 { margin-top: 14px; font-size: 24px; line-height: 1.2; }
-  li p { margin: 6px 0 4px; }
   .stavby a { color: inherit; font-weight: 700; text-underline-offset: 4px; }
-  li a { display: inline-flex; align-items: center; min-height: 44px; }
+  li a { display: block; }
+  li span { display: block; padding-top: 10px; }
   .dalsi { margin-top: 28px; }
   .kontakt { display: flex; flex-wrap: wrap; gap: 0 28px; }
   .kontakt a { display: inline-flex; align-items: center; min-height: 44px; }
+  @media (min-width: 600px) { ul { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 900px) { ul { grid-template-columns: repeat(3, 1fr); } }
 </style>
