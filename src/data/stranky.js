@@ -4,4 +4,5 @@ export const podstranky = [
   ['/vymena-terasovych-prken', 'Výměna terasových prken'],
   ['/cena-drevene-terasy', 'Cena dřevěné terasy'],
   ['/drevo-na-terasu', 'Dřevo na terasu'],
+  ['/o-nas', 'O nás'],
 ];
