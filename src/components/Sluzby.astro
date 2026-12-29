@@ -1,8 +1,8 @@
 ---
 import Obraz from './Obraz.astro';
-import rovina from '../assets/terasa-na-rovine.jpg';
+import rovina from '../assets/nase-terasy/terasa-u-domu-s-tmavym-obkladem.jpg';
 import svah from '../assets/konstrukce-terasy-do-svahu.jpg';
-import balkon from '../assets/drevena-podlaha-v-lodzii.jpg';
+import balkon from '../assets/nase-terasy/balkon-se-sklenenym-zabradlim.jpg';
 import vymena from '../assets/vymena-terasovych-prken.jpg';
 import { cenaOd, kc } from '../lib/cena.js';
 
@@ -17,7 +17,8 @@ const sluzby = [
     cena: od('rovina'),
     akce: 'Spočítat',
     foto: rovina,
-    alt: 'Dřevěná terasa na rovině u domu s tmavým obkladem',
+    alt: 'Dřevěná terasa u domu s tmavým obkladem',
+    skutecna: true,
   },
   {
     klic: 'svah',
@@ -37,7 +38,8 @@ const sluzby = [
     cena: 'Cena podle fotek',
     akce: 'Vybrat',
     foto: balkon,
-    alt: 'Dřevěná podlaha z modřínových prken v lodžii bytového domu',
+    alt: 'Balkon s tmavými prkny a skleněným zábradlím',
+    skutecna: true,
   },
   {
     klic: 'vymena',
@@ -57,7 +59,7 @@ const sluzby = [
     <ul>
       {sluzby.map((s) => (
         <li>
-          <Obraz foto={s.foto} alt={s.alt} sizes="(min-width: 1312px) 576px, (min-width: 700px) 45vw, calc(100vw - 40px)" />
+          <Obraz foto={s.foto} alt={s.alt} skutecna={s.skutecna} sizes="(min-width: 1312px) 576px, (min-width: 700px) 45vw, calc(100vw - 40px)" />
           <h3>{s.nazev}</h3>
           <p>{s.text}</p>
           <p class="vic"><a href={s.odkaz[0]}>{s.odkaz[1]}</a></p>

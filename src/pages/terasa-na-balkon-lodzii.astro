@@ -3,8 +3,8 @@ import Podstranka from '../layouts/Podstranka.astro';
 import Cast from '../components/Cast.astro';
 import Otazky from '../components/Otazky.astro';
 import VelkyObraz from '../components/VelkyObraz.astro';
-import foto from '../assets/drevena-podlaha-v-lodzii.jpg';
-import fotoStavby from '../assets/drevena-stresni-terasa.jpg';
+import foto from '../assets/nase-terasy/balkon-se-sklenenym-zabradlim.jpg';
+import fotoStavby from '../assets/nase-terasy/montaz-na-balkone-terce.jpg';
 
 const otazky = [
   ['Můžete položit dřevo přímo na starou dlažbu?', 'Ano, když dlažba drží a voda po ní odtéká. Uvolněné dlaždice je potřeba nejdřív opravit.'],
@@ -20,7 +20,8 @@ const otazky = [
   uvod="Studená dlažba nebo holý beton? Položíme na ně prkna, po kterých se chodí i bosky. V rodinném domě, v bytě, ve staré zástavbě i v novostavbě."
   sluzba="balkon"
   foto={foto}
-  alt="Modřínová podlaha v lodžii bytového domu"
+  alt="Balkon s tmavými prkny a skleněným zábradlím"
+  skutecna
   tlacitko="Poslat fotky"
   cil="poptavka"
 >
@@ -40,7 +41,7 @@ const otazky = [
       <div><dt>Nosnost a zábradlí</dt><dd>Dřevo je lehčí než betonová dlažba. Novou podlahou se ale zvedne úroveň, takže přeměříme, jestli je zábradlí pořád dost vysoké.</dd></div>
     </dl>
   </Cast>
-  <VelkyObraz foto={fotoStavby} alt="Dřevěná střešní terasa rodinného domu se zábradlím" />
+  <VelkyObraz foto={fotoStavby} skutecna alt="Montáž podlahy na balkoně: rošt na nastavitelných terčích a první řady prken" />
   <Cast nadpis="Jak podlahu skládáme">
     <p>Do izolace nevrtáme. Rošt na ní volně leží na pryžových podložkách nebo terčích a drží ho vlastní váha a tvar plochy. Pod prkny zůstane mezera, kterou teče voda a proudí vzduch.</p>
     <p>Jednu část necháme rozebíratelnou, abyste mohli vyčistit odtok.</p>

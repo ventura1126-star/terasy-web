@@ -4,7 +4,7 @@ import Hlavicka from '../components/Hlavicka.astro';
 import Obraz from '../components/Obraz.astro';
 import { podstranky } from '../data/stranky.js';
 
-const { titulek, popis, nadpis, uvod, sluzba, foto, alt, tlacitko = 'Spočítat cenu', cil = 'cena' } = Astro.props;
+const { titulek, popis, nadpis, uvod, sluzba, foto, alt, tlacitko = 'Spočítat cenu', cil = 'cena', skutecna } = Astro.props;
 const tady = Astro.url.pathname.replace(/\.html$/, '');
 ---
 <Stranka titulek={titulek} popis={popis}>
@@ -18,7 +18,7 @@ const tady = Astro.url.pathname.replace(/\.html$/, '');
             <p>{uvod}</p>
             <a class="tlacitko" href={`/?sluzba=${sluzba}#${cil}`}>{tlacitko}</a>
           </div>
-          <Obraz foto={foto} alt={alt} prednostne sizes="(min-width: 1312px) 600px, (min-width: 900px) 48vw, calc(100vw - 40px)" />
+          <Obraz foto={foto} alt={alt} skutecna={skutecna} prednostne sizes="(min-width: 1312px) 600px, (min-width: 900px) 48vw, calc(100vw - 40px)" />
         </div>
       </div>
     </section>

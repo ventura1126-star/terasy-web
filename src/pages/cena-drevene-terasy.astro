@@ -3,7 +3,7 @@ import Podstranka from '../layouts/Podstranka.astro';
 import Cast from '../components/Cast.astro';
 import Otazky from '../components/Otazky.astro';
 import TabulkaRozpeti from '../components/TabulkaRozpeti.astro';
-import foto from '../assets/terasa-na-rovine.jpg';
+import foto from '../assets/nase-terasy/prkna-na-kryte-terase.jpg';
 import { dreva } from '../data/volby.js';
 import { cislo, dphProcent, kc, nejmensiZakazkaSDph, plochaNejmensiZakazky, rozpetiText, zaMetr } from '../lib/cena.js';
 
@@ -22,7 +22,8 @@ const otazky = [
   uvod={`Modřínová terasa na rovině začíná na ${kc(zaMetr('rovina', 'modrin'))} za m². Je v tom materiál, konstrukce, montáž, doprava i DPH.`}
   sluzba="rovina"
   foto={foto}
-  alt="Dřevěná terasa na rovině u domu"
+  alt="Nová prkna na kryté terase s výhledem do zeleně"
+  skutecna
 >
   <Cast nadpis="Cena terasy za m²">
     <div class="tabulka">

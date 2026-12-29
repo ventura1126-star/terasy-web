@@ -1,7 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
-// Vizualizace s popiskem. Skutečné fotky patří do části Naše terasy.
-const { foto, alt, pomer = '4 / 3', sizes, prednostne = false } = Astro.props;
+// Obraz s popiskem. Skutečná fotka naší stavby má skutecna = true, jinak je to vizualizace.
+const { foto, alt, pomer = '4 / 3', sizes, prednostne = false, skutecna = false } = Astro.props;
 ---
 <div class="obraz">
   <Picture
@@ -15,7 +15,7 @@ const { foto, alt, pomer = '4 / 3', sizes, prednostne = false } = Astro.props;
     loading={prednostne ? 'eager' : 'lazy'}
     fetchpriority={prednostne ? 'high' : 'auto'}
   />
-  <span>Vizualizace</span>
+  <span>{skutecna ? 'Naše realizace' : 'Vizualizace'}</span>
 </div>
 
 <style define:vars={{ pomer }}>

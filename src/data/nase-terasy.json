@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "foto": "vyvysena-terasa-u-chaty.jpg",
+    "popis": "Vyvýšená terasa u chaty",
+    "obec": "",
+    "m2": null,
+    "drevo": ""
+  },
+  {
+    "foto": "terasa-u-domu-s-tmavym-obkladem.jpg",
+    "popis": "Terasa u domu s tmavým obkladem",
+    "obec": "",
+    "m2": null,
+    "drevo": ""
+  },
+  {
+    "foto": "balkon-se-sklenenym-zabradlim.jpg",
+    "popis": "Balkon se skleněným zábradlím",
+    "obec": "",
+    "m2": null,
+    "drevo": ""
+  }
+]

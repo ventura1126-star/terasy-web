@@ -7,6 +7,8 @@ import { zkusebni } from '../data/nastaveni.js';
 // { "foto": "letohrad-svah.jpg", "popis": "Terasa ve svahu, pohled zboku", "obec": "…", "m2": 24, "drevo": "modřín" }
 const soubory = import.meta.glob('../assets/nase-terasy/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' });
 const hotove = terasy.map((t) => ({ ...t, foto: soubory[`../assets/nase-terasy/${t.foto}`] }));
+// Obec, m² a dřevo se ukážou, až je Richard doplní.
+const udaje = (t) => [t.obec, t.m2 && `${t.m2}\u00a0m²`, t.drevo].filter(Boolean).join(', ');
 const dost = hotove.length >= 3;
 const prazdne = ['Vaše fotka: terasa ve svahu, zboku', 'Vaše fotka: terasa u domu', 'Vaše fotka: konstrukce při stavbě'];
 ---
@@ -19,7 +21,7 @@ const prazdne = ['Vaše fotka: terasa ve svahu, zboku', 'Vaše fotka: terasa u d
           ? hotove.map((t) => (
               <figure>
                 <Picture src={t.foto} alt={t.popis} formats={['avif', 'webp']} widths={[400, 800, 1200]} sizes="(min-width: 700px) 30vw, calc(100vw - 40px)" loading="lazy" />
-                <figcaption>{t.obec}, {t.m2}&nbsp;m², {t.drevo}</figcaption>
+                <figcaption>{t.popis}{udaje(t) && <span>{udaje(t)}</span>}</figcaption>
               </figure>
             ))
           : prazdne.map((p) => (
@@ -40,4 +42,5 @@ const prazdne = ['Vaše fotka: terasa ve svahu, zboku', 'Vaše fotka: terasa u d
   figure :global(img) { height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
   figure div { display: flex; align-items: flex-end; aspect-ratio: 4 / 3; padding: 18px 20px; background: #cdd3d0; color: #3d4644; }
   figcaption { padding-top: 10px; font-weight: 700; }
+  figcaption span { display: block; font-weight: 400; }
 </style>
